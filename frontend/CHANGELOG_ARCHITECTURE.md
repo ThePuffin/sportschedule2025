@@ -2,6 +2,38 @@
 
 > **📚 Per-file documentation:** For detailed AI-readable documentation of each file, see the [`frontend/docs/`](./docs/) directory. Each file has a corresponding `.md` file explaining its purpose, features, state, functions, and data flow.
 
+## Fixed: Instant search filtering in Selector and Olympic deduplication
+
+When searching in the `Selector` modal, filtering previously waited 700ms for a debounce timer before updating the list, causing the entire unfiltered list (showing unrelated teams) to remain visible while typing. The search now applies exact substring matches immediately on every keystroke, while the 350ms debounce is reserved exclusively for the heavier fuzzy search fallback when no exact matches exist. Additionally, `fetchTeams()` deduplicates merged regular and Olympic entries by `uniqueId` to prevent duplicate team cache entries.
+
+### Changes
+
+- **`frontend/components/Selector.tsx`** — filters exact matches immediately on `search` input and reduces debounce to 350ms for fuzzy search.
+- **`frontend/utils/fetchData.ts`** — deduplicates background-fetched teams by `uniqueId` when merging regular and Olympic datasets.
+- **`frontend/docs/components/Selector.tsx.md`** — document immediate search and debounced fuzzy fallback.
+
+## Changed: Web export uses client-side rendering
+
+The web export now uses Expo Router's single-page output instead of statically rendering every route. This avoids rendering React Navigation's layout-effect-based screens on the server and prevents React Native Web's deprecated `pointerEvents` prop warning during static prerendering. Web hosting must serve the generated `index.html` for app routes.
+
+### Changes
+
+- **`frontend/app.json`** — sets `expo.web.output` to `"single"` to disable static route prerendering.
+
+## Added: Fuzzy team search in Selector (typo-tolerant search)
+
+When searching for a team or league in the `Selector` modal, typing a typo or omitting spaces (e.g. `"new jerzey"`, `"nou jersey"`, `"newjersey"`, `"jarz"`, or `"mlf"`) now returns the closest matches instead of showing nothing. A fuzzy search based on Levenshtein distance (`frontend/utils/fuzzySearch.ts`) finds the nearest options and displays a localized message explaining that no exact match was found. The search respects any currently selected league filter. League chips exclude the special "All" option and any league named "all", showing only one localized global "All" chip when multiple leagues exist.
+
+Fuzzy ranking compares query words against label words and compact substrings, so a close word match such as `"jarsey"` → `"Jersey"` is ranked ahead of unrelated full labels.
+
+### Changes
+
+- **`frontend/utils/fuzzySearch.ts`** — new file: Levenshtein distance computation + `fuzzySearchOptions()` helper returning closest matches sorted by edit distance.
+- **`frontend/components/Selector.tsx`** — when no exact substring match is found, falls back to fuzzy search and shows the closest results with an informational message.
+- **`frontend/utils/utils.tsx`** — adds a localized closest-matches label in all supported languages.
+- **`frontend/docs/components/Selector.tsx.md`** — documents the fuzzy search behaviour.
+- **`frontend/docs/utils/fuzzySearch.ts.md`** — documents the new utility.
+
 ## Changed: Priority order for past-day league games
 
 Past-day game sections now put games involving favorite teams first, bookmarked
