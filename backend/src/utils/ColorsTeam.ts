@@ -235,6 +235,14 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ec1458',
     backgroundColor: '#001544',
   },
+  'MLS-TBD Away': {
+    color: '#C60000',
+    backgroundColor: '#000000',
+  },
+  'MLS-TBD Home': {
+    color: '#C60000',
+    backgroundColor: '#000000',
+  },
   'MLS-TOR': {
     color: '#a2a9ad',
     backgroundColor: '#aa182c',
@@ -287,6 +295,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#c8102e',
     backgroundColor: '#1d428a',
   },
+  'NBA-FBC': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NBA-FLMG': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -294,6 +306,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   'NBA-GS': {
     color: '#fdb927',
     backgroundColor: '#1d428a',
+  },
+  'NBA-GUA': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
   },
   'NBA-HOU': {
     color: '#ce0e2d',
@@ -310,6 +326,14 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   'NBA-LAL': {
     color: '#fdb927',
     backgroundColor: '#552583',
+  },
+  'NBA-MCH': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NBA-MEL': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
   },
   'NBA-MEM': {
     color: '#5d76a9',
@@ -375,6 +399,14 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#6a7a82',
     backgroundColor: '#5a2d81',
   },
+  'NBA-SAN': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NBA-SHA': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NBA-TOR': {
     color: '#d91244',
     backgroundColor: '#000000',
@@ -438,6 +470,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   'NCAAB-ALA': {
     color: '#ffffff',
     backgroundColor: '#9e1b32',
+  },
+  'NCAAB-ALBI': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
   },
   'NCAAB-ALBM': {
     color: '#ffffff',
@@ -519,6 +555,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#cc092f',
     backgroundColor: '#000000',
   },
+  'NCAAB-ARTE': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAB-ARTU': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -540,6 +580,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     backgroundColor: '#002b5c',
   },
   'NCAAB-AUG': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAB-AUGC': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -655,6 +699,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'NCAAB-BHSU': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAB-BING': {
     color: '#f0f0f0',
     backgroundColor: '#00614A',
@@ -755,6 +803,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'NCAAB-BST': {
+    color: '#D4B67C',
+    backgroundColor: '#004D44',
+  },
   'NCAAB-BSU': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -787,7 +839,15 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#005bbb',
   },
+  'NCAAB-BVU': {
+    color: '#feba12',
+    backgroundColor: '#001440',
+  },
   'NCAAB-BW': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAB-BYKS': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -807,6 +867,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffc72c',
     backgroundColor: '#041e42',
   },
+  'NCAAB-CALD': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAB-CALT': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -823,6 +887,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#dda50f',
     backgroundColor: '#004a81',
   },
+  'NCAAB-CAPH': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAB-CAPU': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -836,6 +904,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     backgroundColor: '#000000',
   },
   'NCAAB-CAT': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAB-CATH': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -875,6 +947,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'NCAAB-CCNY': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAB-CCO': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -892,6 +968,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     backgroundColor: '#006f71',
   },
   'NCAAB-CDVL': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAB-CGMU': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -920,6 +1000,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     backgroundColor: '#000000',
   },
   'NCAAB-CHEY': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAB-CHI': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -967,6 +1051,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'NCAAB-CLRN': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAB-CLRY': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -1011,6 +1099,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#fbab18',
     backgroundColor: '#4c0027',
   },
+  'NCAAB-CN': {
+    color: '#f2682a',
+    backgroundColor: '#0c233f',
+  },
   'NCAAB-CNIA': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -1051,6 +1143,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#821019',
   },
+  'NCAAB-COLLE': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAB-COLO': {
     color: '#cfb87c',
     backgroundColor: '#000000',
@@ -1058,6 +1154,14 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   'NCAAB-COLU': {
     color: '#7ba4db',
     backgroundColor: '#183863',
+  },
+  'NCAAB-COMU': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAB-CON': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
   },
   'NCAAB-CONC': {
     color: '#ffffff',
@@ -1119,6 +1223,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'NCAAB-CSI': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAB-CSJ': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -1127,7 +1235,19 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'NCAAB-CSMB': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAB-CSP': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAB-CSSB': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAB-CSSM': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -1187,7 +1307,15 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'NCAAB-CUC': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAB-CUI': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAB-CUNE': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -1199,11 +1327,19 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'NCAAB-CUW': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAB-CVU': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
   'NCAAB-CWAN': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAB-CWAU': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -1271,6 +1407,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'NCAAB-DMIL': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAB-DOAN': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -1288,6 +1428,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     backgroundColor: '#005596',
   },
   'NCAAB-DS': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAB-DSLU': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -1347,6 +1491,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'NCAAB-ECNU': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAB-ECSU': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -1392,6 +1540,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     backgroundColor: '#000000',
   },
   'NCAAB-EMRS': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAB-EMRY': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -1478,6 +1630,14 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   'NCAAB-FAU': {
     color: '#cc0000',
     backgroundColor: '#003366',
+  },
+  'NCAAB-FAYU': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAB-FBU': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
   },
   'NCAAB-FC': {
     color: '#ffffff',
@@ -1643,6 +1803,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#522398',
   },
+  'NCAAB-GEN': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAB-GFU': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -1703,7 +1867,15 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#001c58',
     backgroundColor: '#110E42',
   },
+  'NCAAB-GTYB': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAB-GVLS': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAB-GVNR': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -1779,11 +1951,23 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'NCAAB-HIRM': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAB-HIU': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'NCAAB-HIWAS': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAB-HLGU': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAB-HNTC': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -1827,11 +2011,19 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'NCAAB-HSC': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAB-HSKL': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
   'NCAAB-HSSU': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAB-HSTU': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -1870,6 +2062,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   'NCAAB-ILST': {
     color: '#ffe716',
     backgroundColor: '#CE1126',
+  },
+  'NCAAB-ILWU': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
   },
   'NCAAB-IMCU': {
     color: '#ffffff',
@@ -1955,6 +2151,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#6c6f70',
     backgroundColor: '#9e1b32',
   },
+  'NCAAB-JOHNSMIA': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAB-JSP': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -1972,6 +2172,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     backgroundColor: '#000000',
   },
   'NCAAB-JVCU': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAB-JW': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -2131,6 +2335,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#b72025',
     backgroundColor: '#0a254e',
   },
+  'NCAAB-LICH': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAB-LIFE': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -2243,6 +2451,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#cb333b',
     backgroundColor: '#003087',
   },
+  'NCAAB-LTC': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAB-LUC': {
     color: '#9d1244',
     backgroundColor: '#000000',
@@ -2291,6 +2503,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffcc00',
     backgroundColor: '#003366',
   },
+  'NCAAB-MARY': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAB-MASS': {
     color: '#ffffff',
     backgroundColor: '#881c1c',
@@ -2312,6 +2528,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     backgroundColor: '#000000',
   },
   'NCAAB-MCD': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAB-MCG': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -2391,6 +2611,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'NCAAB-MILE': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAB-MILG': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -2439,11 +2663,19 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'NCAAB-MM': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAB-MMA': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
   'NCAAB-MMID': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAB-MMNT': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -2703,6 +2935,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#c99700',
     backgroundColor: '#062340',
   },
+  'NCAAB-NDDN': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAB-NDMD': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -2723,6 +2959,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#e31937',
   },
+  'NCAAB-NEBK': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAB-NEL': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -2738,6 +2978,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   'NCAAB-NEV': {
     color: '#8a8d8f',
     backgroundColor: '#041e42',
+  },
+  'NCAAB-NEW': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
   },
   'NCAAB-NGE': {
     color: '#ffffff',
@@ -2835,6 +3079,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ed6118',
     backgroundColor: '#492F91',
   },
+  'NCAAB-NWU': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAB-NWWA': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -2844,6 +3092,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     backgroundColor: '#000000',
   },
   'NCAAB-NYCA': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAB-NYCL': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -2911,9 +3163,17 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'NCAAB-OHI': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAB-OHIO': {
     color: '#ffffff',
     backgroundColor: '#154734',
+  },
+  'NCAAB-OHNU': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
   },
   'NCAAB-OHVAL': {
     color: '#ffffff',
@@ -2943,12 +3203,24 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#e3193e',
     backgroundColor: '#474648',
   },
+  'NCAAB-ONU': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAB-OPSU': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAB-ORE': {
     color: '#fff41b',
     backgroundColor: '#00934b',
   },
   'NCAAB-ORST': {
     color: '#dc4405',
+    backgroundColor: '#000000',
+  },
+  'NCAAB-ORTC': {
+    color: '#ffffff',
     backgroundColor: '#000000',
   },
   'NCAAB-ORU': {
@@ -2995,6 +3267,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'NCAAB-PCC': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAB-PCH': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -3028,6 +3304,14 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     backgroundColor: '#000000',
   },
   'NCAAB-PHSU': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAB-PIKE': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAB-PINE ': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -3096,6 +3380,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     backgroundColor: '#000000',
   },
   'NCAAB-PRM': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAB-PRMT': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -3203,6 +3491,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#c2c3c0',
     backgroundColor: '#BC1515',
   },
+  'NCAAB-RCKH': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAB-RCU': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -3263,6 +3555,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ebebeb',
     backgroundColor: '#a80532',
   },
+  'NCAAB-RIO': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAB-RIVI': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -3280,6 +3576,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     backgroundColor: '#000000',
   },
   'NCAAB-ROSE': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAB-ROW': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -3330,6 +3630,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   'NCAAB-SAOK': {
     color: '#ffffff',
     backgroundColor: '#000000',
+  },
+  'NCAAB-SAV': {
+    color: '#f78f1e',
+    backgroundColor: '#280298',
   },
   'NCAAB-SBU': {
     color: '#70261D',
@@ -3395,6 +3699,18 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#c8102e',
     backgroundColor: '#000000',
   },
+  'NCAAB-SEOK': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAB-SEU': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAB-SEWA': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAB-SF': {
     color: '#ffffff',
     backgroundColor: '#005a36',
@@ -3451,6 +3767,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#eea60f',
     backgroundColor: '#037961',
   },
+  'NCAAB-SILVERLK': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAB-SIU': {
     color: '#c2c3c0',
     backgroundColor: '#85283D',
@@ -3458,6 +3778,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   'NCAAB-SIUE': {
     color: '#eb1c23',
     backgroundColor: '#080808',
+  },
+  'NCAAB-SJBK': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
   },
   'NCAAB-SJLI': {
     color: '#ffffff',
@@ -3474,6 +3798,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   'NCAAB-SJU': {
     color: '#d10000',
     backgroundColor: '#101010',
+  },
+  'NCAAB-SKDM': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
   },
   'NCAAB-SLC': {
     color: '#ffffff',
@@ -3559,6 +3887,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'NCAAB-SPRA': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAB-SPRH': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -3595,6 +3927,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'NCAAB-STED': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAB-STET': {
     color: '#56854e',
     backgroundColor: '#0a5640',
@@ -3604,6 +3940,14 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     backgroundColor: '#000000',
   },
   'NCAAB-STJF': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAB-STKN': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAB-STL': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -3651,6 +3995,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'NCAAB-SUSQ': {
+    color: '#fd6b0d',
+    backgroundColor: '#6b1a31',
+  },
   'NCAAB-SUU': {
     color: '#c72026',
     backgroundColor: '#000000',
@@ -3667,11 +4015,19 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'NCAAB-SWBU': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAB-SWCU': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
   'NCAAB-SWES': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAB-SWKS': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -3711,6 +4067,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'NCAAB-TBD': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAB-TBR': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -3743,7 +4103,15 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#af5c37',
   },
+  'NCAAB-THI': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAB-THMC': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAB-THMU': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -3764,6 +4132,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     backgroundColor: '#003595',
   },
   'NCAAB-TMCN': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAB-TMPA': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -3871,6 +4243,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#6a5638',
     backgroundColor: '#501214',
   },
+  'NCAAB-UAA': {
+    color: '#FFC425',
+    backgroundColor: '#00583D',
+  },
   'NCAAB-UAB': {
     color: '#fdb913',
     backgroundColor: '#1a5632',
@@ -3882,6 +4258,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   'NCAAB-UALB': {
     color: '#ffffff',
     backgroundColor: '#3D2777',
+  },
+  'NCAAB-UAM': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
   },
   'NCAAB-UAPB': {
     color: '#eaaa00',
@@ -3915,6 +4295,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'NCAAB-UCO': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAB-UCR': {
     color: '#14234F',
     backgroundColor: '#000000',
@@ -3923,11 +4307,19 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#febc11',
     backgroundColor: '#1e1840',
   },
+  'NCAAB-UCSC': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAB-UCSD': {
     color: '#ffcd00',
     backgroundColor: '#000000',
   },
   'NCAAB-UDC': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAB-UF': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -4007,11 +4399,19 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#cf1f2f',
     backgroundColor: '#00529C',
   },
+  'NCAAB-UMMA': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAB-UMO': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
   'NCAAB-UMPI': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAB-UMSL': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -4050,6 +4450,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   'NCAAB-UND': {
     color: '#c2c3c0',
     backgroundColor: '#00A26B',
+  },
+  'NCAAB-undefined': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
   },
   'NCAAB-UNE': {
     color: '#ffffff',
@@ -4095,12 +4499,20 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'NCAAB-UOFO': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAB-UOO': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
   'NCAAB-UPST': {
     color: '#008545',
+    backgroundColor: '#000000',
+  },
+  'NCAAB-URB': {
+    color: '#ffffff',
     backgroundColor: '#000000',
   },
   'NCAAB-URI': {
@@ -4215,9 +4627,17 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#e1c736',
     backgroundColor: '#004812',
   },
+  'NCAAB-UWA': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAB-UWF': {
     color: '#03b186',
     backgroundColor: '#087dc2',
+  },
+  'NCAAB-UWL': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
   },
   'NCAAB-UWPS': {
     color: '#ffffff',
@@ -4339,7 +4759,15 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'NCAAB-WCK': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAB-WCLF': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAB-WCMA': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -4348,6 +4776,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     backgroundColor: '#000000',
   },
   'NCAAB-WCMO': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAB-WCOH': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -4383,6 +4815,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#db1a21',
     backgroundColor: '#0033a1',
   },
+  'NCAAB-WHEELOCK': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAB-WHIW': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -4398,6 +4834,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   'NCAAB-WICH': {
     color: '#ffcd00',
     backgroundColor: '#27251f',
+  },
+  'NCAAB-WIDE': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
   },
   'NCAAB-WILB': {
     color: '#ffffff',
@@ -4431,6 +4871,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#a00000',
   },
+  'NCAAB-WIT': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAB-WITT': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -4447,11 +4891,23 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#e13a3e',
   },
+  'NCAAB-WLC': {
+    color: '#006241',
+    backgroundColor: '#000000',
+  },
+  'NCAAB-WLCH': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAB-WLDF': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
   'NCAAB-WLMT': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAB-WLSN': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -4515,11 +4971,19 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'NCAAB-WSLY': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAB-WSMI': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
   'NCAAB-WSMT': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAB-WSSU': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -4575,6 +5039,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'NCAAB-YCPA': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAB-YSU': {
     color: '#E51935',
     backgroundColor: '#690717',
@@ -4611,6 +5079,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'NCAAF-ADST': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAF-AF': {
     color: '#ffffff',
     backgroundColor: '#003594',
@@ -4626,6 +5098,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   'NCAAF-AKR': {
     color: '#c5b783',
     backgroundColor: '#041e42',
+  },
+  'NCAAF-AKRON': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
   },
   'NCAAF-ALA': {
     color: '#ffffff',
@@ -4643,6 +5119,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'NCAAF-ALBY': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAF-ALCN': {
     color: '#46166a',
     backgroundColor: '#4b0058',
@@ -4652,6 +5132,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     backgroundColor: '#000000',
   },
   'NCAAF-ALF': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAF-ALFR': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -4723,6 +5207,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#a32136',
   },
+  'NCAAF-ARKST': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAF-ARMY': {
     color: '#d3bc8d',
     backgroundColor: '#000000',
@@ -4776,6 +5264,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     backgroundColor: '#000000',
   },
   'NCAAF-AVILA': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAF-AZU': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -4856,6 +5348,14 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     backgroundColor: '#000000',
   },
   'NCAAF-BIR': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAF-BLA': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAF-BLO': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -4951,11 +5451,19 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#1E252B',
     backgroundColor: '#1E252B',
   },
+  'NCAAF-CAMP': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAF-CAP': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
   'NCAAF-CAPA': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAF-CAPU': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -4978,6 +5486,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   'NCAAF-CC': {
     color: '#ffffff',
     backgroundColor: '#65448b',
+  },
+  'NCAAF-CCI': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
   },
   'NCAAF-CCSU': {
     color: '#d1d5d8',
@@ -5009,6 +5521,14 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   },
   'NCAAF-CHAP': {
     color: '#ab1d38',
+    backgroundColor: '#000000',
+  },
+  'NCAAF-CHAR': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAF-CHAT': {
+    color: '#ffffff',
     backgroundColor: '#000000',
   },
   'NCAAF-CHI': {
@@ -5059,6 +5579,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#f56600',
   },
+  'NCAAF-CLK': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAF-CLMB': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -5078,6 +5602,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   'NCAAF-CN': {
     color: '#f2682a',
     backgroundColor: '#0c233f',
+  },
+  'NCAAF-CNEW': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
   },
   'NCAAF-COE': {
     color: '#c8934a',
@@ -5159,6 +5687,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#c8c372',
     backgroundColor: '#004c23',
   },
+  'NCAAF-CSUP': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAF-CULVE': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -5170,6 +5702,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   'NCAAF-CUR': {
     color: '#ffffff',
     backgroundColor: '#000000',
+  },
+  'NCAAF-CUW': {
+    color: '#b1b3b3',
+    backgroundColor: '#245699',
   },
   'NCAAF-CWAU': {
     color: '#ffffff',
@@ -5227,8 +5763,20 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'NCAAF-DIX': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAF-DIXIE': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAF-DLST': {
     color: '#00753e',
+    backgroundColor: '#000000',
+  },
+  'NCAAF-DOANE': {
+    color: '#ffffff',
     backgroundColor: '#000000',
   },
   'NCAAF-DPU': {
@@ -5302,6 +5850,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   'NCAAF-EKU': {
     color: '#f0f0f0',
     backgroundColor: '#660819',
+  },
+  'NCAAF-EKY': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
   },
   'NCAAF-ELI': {
     color: '#ffffff',
@@ -5428,6 +5980,14 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     backgroundColor: '#0021a5',
   },
   'NCAAF-FLMRL': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAF-FLO': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAF-FLTH': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -5627,6 +6187,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'NCAAF-HAM': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAF-HAMP': {
     color: '#0067AC',
     backgroundColor: '#000000',
@@ -5653,6 +6217,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   },
   'NCAAF-HAW': {
     color: '#005737',
+    backgroundColor: '#000000',
+  },
+  'NCAAF-HBAP': {
+    color: '#ffffff',
     backgroundColor: '#000000',
   },
   'NCAAF-HBRT': {
@@ -5719,6 +6287,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'NCAAF-HUM': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAF-HUNT': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -5728,6 +6300,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     backgroundColor: '#000000',
   },
   'NCAAF-HVCC': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAF-IDAHO': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -5783,8 +6359,20 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'NCAAF-IW': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAF-JAC': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAF-JAM': {
     color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAF-JAX': {
+    color: '#00523e',
     backgroundColor: '#000000',
   },
   'NCAAF-JHU': {
@@ -5935,6 +6523,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'NCAAF-LAT': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAF-LAW': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -6047,6 +6639,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#a5bbda',
     backgroundColor: '#015a9c',
   },
+  'NCAAF-LVI': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAF-LYC': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -6064,6 +6660,14 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     backgroundColor: '#000000',
   },
   'NCAAF-MAI': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAF-MAINE': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAF-MAL': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -6111,6 +6715,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#00529C',
     backgroundColor: '#000000',
   },
+  'NCAAF-MCNS': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAF-MCTN': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -6139,6 +6747,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'NCAAF-MESA': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAF-MET': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -6154,6 +6766,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   'NCAAF-MIA': {
     color: '#f47423',
     backgroundColor: '#035131',
+  },
+  'NCAAF-MIAMI': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
   },
   'NCAAF-MICH': {
     color: '#ffcb05',
@@ -6223,6 +6839,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'NCAAF-MNDU': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAF-MNFD': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -6232,8 +6852,8 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     backgroundColor: '#000000',
   },
   'NCAAF-MNST': {
-    color: '#ffffff',
-    backgroundColor: '#000000',
+    color: '#F7E400',
+    backgroundColor: '#480059',
   },
   'NCAAF-MNT': {
     color: '#ffffff',
@@ -6275,6 +6895,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'NCAAF-MOW': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAF-MOWE': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -6303,6 +6927,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#f5ce3e',
     backgroundColor: '#002d5d',
   },
+  'NCAAF-MSK': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAF-MSST': {
     color: '#c1c6c8',
     backgroundColor: '#5d1725',
@@ -6312,6 +6940,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     backgroundColor: '#173f35',
   },
   'NCAAF-MSUN': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAF-MTS': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -6342,6 +6974,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   'NCAAF-MUR': {
     color: '#002148',
     backgroundColor: '#000e00',
+  },
+  'NCAAF-MURR': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
   },
   'NCAAF-MUS': {
     color: '#ffffff',
@@ -6431,6 +7067,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'NCAAF-NEO': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAF-NEOS': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -6444,6 +7084,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     backgroundColor: '#000000',
   },
   'NCAAF-NG': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAF-NGR': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -6503,6 +7147,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'NCAAF-NOVA': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAF-NP': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -6518,6 +7166,14 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   'NCAAF-NU': {
     color: '#ffffff',
     backgroundColor: '#492f92',
+  },
+  'NCAAF-NW': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAF-NWMS': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
   },
   'NCAAF-NWST': {
     color: '#ed6118',
@@ -6555,8 +7211,20 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'NCAAF-OKLA': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAF-OKP': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAF-OKST': {
     color: '#fe5c00',
+    backgroundColor: '#000000',
+  },
+  'NCAAF-OLAF': {
+    color: '#d18c29',
     backgroundColor: '#000000',
   },
   'NCAAF-OLI': {
@@ -6587,6 +7255,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#990000',
   },
+  'NCAAF-OUA': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAF-OW': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -6607,6 +7279,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#b4183a',
   },
+  'NCAAF-PEAY': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAF-PENN': {
     color: '#a6163d',
     backgroundColor: '#082A74',
@@ -6616,6 +7292,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     backgroundColor: '#000000',
   },
   'NCAAF-PIKEV': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAF-PIT': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -6655,6 +7335,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'NCAAF-PRE': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAF-PRES': {
     color: '#194896',
     backgroundColor: '#990134',
@@ -6690,6 +7374,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   'NCAAF-PV': {
     color: '#eaaa00',
     backgroundColor: '#582c83',
+  },
+  'NCAAF-PVAM': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
   },
   'NCAAF-PWC': {
     color: '#ffffff',
@@ -6783,6 +7471,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#ce0e2d',
   },
+  'NCAAF-S&T': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAF-SAC': {
     color: '#cdb97d',
     backgroundColor: '#00573C',
@@ -6803,6 +7495,14 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#f78f1e',
     backgroundColor: '#280298',
   },
+  'NCAAF-SB': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAF-SBI': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAF-SC': {
     color: '#73000a',
     backgroundColor: '#000000',
@@ -6819,11 +7519,19 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#A6192E',
   },
+  'NCAAF-SDA': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAF-SDAK': {
     color: '#f0f0f0',
     backgroundColor: '#CD1241',
   },
   'NCAAF-SDM': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAF-SDMT': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -6855,6 +7563,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#bec0c2',
     backgroundColor: '#393996',
   },
+  'NCAAF-SFIL': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAF-SFIN': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -6863,7 +7575,15 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'NCAAF-SFU': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAF-SH': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAF-SHA': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -7011,11 +7731,19 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'NCAAF-STJ': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAF-STJM': {
     color: '#7baed5',
     backgroundColor: '#ce153e',
   },
   'NCAAF-STLG': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAF-STM': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -7029,6 +7757,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   },
   'NCAAF-STO': {
     color: '#300A48',
+    backgroundColor: '#000000',
+  },
+  'NCAAF-STON': {
+    color: '#ffffff',
     backgroundColor: '#000000',
   },
   'NCAAF-STTHO': {
@@ -7191,6 +7923,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#FFC229',
     backgroundColor: '#000000',
   },
+  'NCAAF-TOWS': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAF-TRI': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -7243,6 +7979,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'NCAAF-TXA': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAF-TXKI': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -7263,6 +8003,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#6a5638',
     backgroundColor: '#501214',
   },
+  'NCAAF-TXWE': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAF-UAB': {
     color: '#fdb913',
     backgroundColor: '#1a5632',
@@ -7279,6 +8023,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#eaaa00',
     backgroundColor: '#e0aa0f',
   },
+  'NCAAF-UCA': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAF-UCD': {
     color: '#c3c4c6',
     backgroundColor: '#002855',
@@ -7292,6 +8040,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     backgroundColor: '#2774ae',
   },
   'NCAAF-UCO': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAF-UCONN': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -7323,9 +8075,17 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ce181e',
     backgroundColor: '#000000',
   },
+  'NCAAF-ULL': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAF-ULM': {
     color: '#fdb913',
     backgroundColor: '#840029',
+  },
+  'NCAAF-UMASS': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
   },
   'NCAAF-UMD': {
     color: '#8E0A26',
@@ -7392,6 +8152,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     backgroundColor: '#068f33',
   },
   'NCAAF-UPP': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAF-URB': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -7507,8 +8271,16 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#794500',
     backgroundColor: '#381e0e',
   },
+  'NCAAF-VALP': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAF-VAN': {
     color: '#cfae70',
+    backgroundColor: '#000000',
+  },
+  'NCAAF-VAW': {
+    color: '#ffffff',
     backgroundColor: '#000000',
   },
   'NCAAF-VILL': {
@@ -7555,7 +8327,15 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'NCAAF-WALSH': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAF-WAR': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAF-WAS': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -7715,6 +8495,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffc90a',
     backgroundColor: '#4e1e8a',
   },
+  'NCAAF-WJ': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAF-WJC': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -7811,6 +8595,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'NCAAF-WSSU': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCAAF-WSTF': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -7844,6 +8632,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     backgroundColor: '#002855',
   },
   'NCAAF-WVUT': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCAAF-WVW': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -8647,6 +9439,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffcd00',
     backgroundColor: '#000000',
   },
+  'NCCABB-APST': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCCABB-APSU': {
     color: '#8E0B0B',
     backgroundColor: '#000000',
@@ -8661,6 +9457,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   },
   'NCCABB-ARMY': {
     color: '#CE9C00',
+    backgroundColor: '#000000',
+  },
+  'NCCABB-ARPB': {
+    color: '#ffffff',
     backgroundColor: '#000000',
   },
   'NCCABB-ARST': {
@@ -8687,6 +9487,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#00549f',
     backgroundColor: '#000000',
   },
+  'NCCABB-BAC': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCCABB-BACN': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -8697,6 +9501,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   },
   'NCCABB-BALL': {
     color: '#DE0000',
+    backgroundColor: '#000000',
+  },
+  'NCCABB-BAR': {
+    color: '#ffffff',
     backgroundColor: '#000000',
   },
   'NCCABB-BARR': {
@@ -8723,6 +9531,14 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#C8C8C8',
     backgroundColor: '#752936',
   },
+  'NCCABB-BET': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCCABB-BETH': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCCABB-BGSU': {
     color: '#663300',
     backgroundColor: '#000000',
@@ -8732,8 +9548,8 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     backgroundColor: '#00614A',
   },
   'NCCABB-BOIS': {
-    color: '#d64309',
-    backgroundColor: '#0033a0',
+    color: '#0033a0',
+    backgroundColor: '#29299c',
   },
   'NCCABB-BRAD': {
     color: '#b70002',
@@ -8745,6 +9561,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   },
   'NCCABB-BRY': {
     color: '#9f8343',
+    backgroundColor: '#000000',
+  },
+  'NCCABB-BRYT': {
+    color: '#ffffff',
     backgroundColor: '#000000',
   },
   'NCCABB-BSC': {
@@ -8762,6 +9582,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   'NCCABB-BUCK': {
     color: '#00316e',
     backgroundColor: '#000060',
+  },
+  'NCCABB-BUF': {
+    color: '#005bbb',
+    backgroundColor: '#004a84',
   },
   'NCCABB-BUFF': {
     color: '#005bbb',
@@ -8787,9 +9611,17 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#1E252B',
     backgroundColor: '#1E252B',
   },
+  'NCCABB-CAMP': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCCABB-CAN': {
     color: '#004a81',
     backgroundColor: '#004a81',
+  },
+  'NCCABB-CAO': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
   },
   'NCCABB-CARK': {
     color: '#8e959a',
@@ -8797,6 +9629,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   },
   'NCCABB-CBU': {
     color: '#000080',
+    backgroundColor: '#000000',
+  },
+  'NCCABB-CCAR': {
+    color: '#ffffff',
     backgroundColor: '#000000',
   },
   'NCCABB-CCSU': {
@@ -8815,8 +9651,16 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#006700',
     backgroundColor: '#000000',
   },
+  'NCCABB-CHS': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCCABB-CHSO': {
     color: '#2e3192',
+    backgroundColor: '#000000',
+  },
+  'NCCABB-CHST': {
+    color: '#006700',
     backgroundColor: '#000000',
   },
   'NCCABB-CIN': {
@@ -8826,6 +9670,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   'NCCABB-CIT': {
     color: '#002856',
     backgroundColor: '#000000',
+  },
+  'NCCABB-CLE': {
+    color: '#006633',
+    backgroundColor: '#231f20',
   },
   'NCCABB-CLEM': {
     color: '#F35B0F',
@@ -8876,8 +9724,12 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     backgroundColor: '#000000',
   },
   'NCCABB-COLU': {
-    color: '#7ba4db',
+    color: '#183863',
     backgroundColor: '#183863',
+  },
+  'NCCABB-CON': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
   },
   'NCCABB-CONC': {
     color: '#ffffff',
@@ -8903,12 +9755,24 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#083808',
     backgroundColor: '#000000',
   },
+  'NCCABB-CPP': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCCABB-CPPM': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
   'NCCABB-CREI': {
     color: '#13299E',
+    backgroundColor: '#000000',
+  },
+  'NCCABB-CRIA': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCCABB-CSF': {
+    color: '#ffffff',
     backgroundColor: '#000000',
   },
   'NCCABB-CSLA': {
@@ -8929,6 +9793,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   },
   'NCCABB-CSUN': {
     color: '#B50000',
+    backgroundColor: '#000000',
+  },
+  'NCCABB-DAB': {
+    color: '#ffffff',
     backgroundColor: '#000000',
   },
   'NCCABB-DART': {
@@ -8962,6 +9830,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   'NCCABB-DET': {
     color: '#165b9e',
     backgroundColor: '#000000',
+  },
+  'NCCABB-DETM': {
+    color: '#d31733',
+    backgroundColor: '#165b9e',
   },
   'NCCABB-DPU': {
     color: '#ffffff',
@@ -9002,6 +9874,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   'NCCABB-ELON': {
     color: '#020303',
     backgroundColor: '#020303',
+  },
+  'NCCABB-EMP': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
   },
   'NCCABB-EMPO': {
     color: '#ffffff',
@@ -9064,6 +9940,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     backgroundColor: '#000000',
   },
   'NCCABB-FRMN': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCCABB-FRN': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -9231,11 +10111,19 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#970310',
     backgroundColor: '#000000',
   },
+  'NCCABB-IUIN': {
+    color: '#ca3a44',
+    backgroundColor: '#A81F30',
+  },
   'NCCABB-IUPU': {
     color: '#ca3a44',
     backgroundColor: '#000000',
   },
   'NCCABB-IW': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'NCCABB-JAC': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -9248,7 +10136,7 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     backgroundColor: '#000000',
   },
   'NCCABB-JKST': {
-    color: '#b5b7ba',
+    color: '#123297',
     backgroundColor: '#123297',
   },
   'NCCABB-JMU': {
@@ -9311,6 +10199,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#f1f2f3',
     backgroundColor: '#000000',
   },
+  'NCCABB-LCO': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCCABB-LEH': {
     color: '#6c2b2a',
     backgroundColor: '#000000',
@@ -9318,6 +10210,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   'NCCABB-LEM': {
     color: '#FCE300',
     backgroundColor: '#00452A',
+  },
+  'NCCABB-LEN': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
   },
   'NCCABB-LENR': {
     color: '#ffffff',
@@ -9349,6 +10245,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   },
   'NCCABB-LMU': {
     color: '#880029',
+    backgroundColor: '#000000',
+  },
+  'NCCABB-LNC': {
+    color: '#ffffff',
     backgroundColor: '#000000',
   },
   'NCCABB-LONG': {
@@ -9407,8 +10307,16 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ac0d1e',
     backgroundColor: '#000000',
   },
+  'NCCABB-MCA': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCCABB-MCN': {
     color: '#003366',
+    backgroundColor: '#000000',
+  },
+  'NCCABB-MCNS': {
+    color: '#ffffff',
     backgroundColor: '#000000',
   },
   'NCCABB-MD': {
@@ -9433,6 +10341,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   },
   'NCCABB-MIA': {
     color: '#004325',
+    backgroundColor: '#000000',
+  },
+  'NCCABB-MIC': {
+    color: '#ffffff',
     backgroundColor: '#000000',
   },
   'NCCABB-MICH': {
@@ -9511,6 +10423,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#1842D6',
     backgroundColor: '#000000',
   },
+  'NCCABB-MTU': {
+    color: '#FFCD00',
+    backgroundColor: '#000000',
+  },
   'NCCABB-MUR': {
     color: '#182356',
     backgroundColor: '#000000',
@@ -9575,6 +10491,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'NCCABB-NGA': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCCABB-NHVN': {
     color: '#ffc425',
     backgroundColor: '#041e42',
@@ -9597,6 +10517,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   },
   'NCCABB-NJIT': {
     color: '#ff3333',
+    backgroundColor: '#000000',
+  },
+  'NCCABB-NK': {
+    color: '#ffffff',
     backgroundColor: '#000000',
   },
   'NCCABB-NKU': {
@@ -9625,6 +10549,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   },
   'NCCABB-NU': {
     color: '#372286',
+    backgroundColor: '#000000',
+  },
+  'NCCABB-NW': {
+    color: '#ffffff',
     backgroundColor: '#000000',
   },
   'NCCABB-NWIA': {
@@ -9807,6 +10735,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'NCCABB-SAV': {
+    color: '#280298',
+    backgroundColor: '#000000',
+  },
   'NCCABB-SAVS': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -9931,6 +10863,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#001555',
     backgroundColor: '#000000',
   },
+  'NCCABB-SSU': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCCABB-ST.': {
     color: '#d6c682',
     backgroundColor: '#55318c',
@@ -9991,6 +10927,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#6A3333',
     backgroundColor: '#000000',
   },
+  'NCCABB-TAB': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCCABB-TABR': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -10029,6 +10969,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   },
   'NCCABB-TEX': {
     color: '#EF7321',
+    backgroundColor: '#000000',
+  },
+  'NCCABB-TL': {
+    color: '#ffffff',
     backgroundColor: '#000000',
   },
   'NCCABB-TLSA': {
@@ -10151,6 +11095,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#CE2842',
     backgroundColor: '#000000',
   },
+  'NCCABB-ULL': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCCABB-ULM': {
     color: '#98012e',
     backgroundColor: '#000000',
@@ -10200,7 +11148,7 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     backgroundColor: '#000000',
   },
   'NCCABB-UNF': {
-    color: '#babcbe',
+    color: '#004B8D',
     backgroundColor: '#004B8D',
   },
   'NCCABB-UNH': {
@@ -10315,12 +11263,16 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#702d07',
     backgroundColor: '#000000',
   },
+  'NCCABB-UWF': {
+    color: '#03b186',
+    backgroundColor: '#087dc2',
+  },
   'NCCABB-UWP': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
   'NCCABB-VAL': {
-    color: '#794500',
+    color: '#381e0e',
     backgroundColor: '#381e0e',
   },
   'NCCABB-VALD': {
@@ -10367,6 +11319,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#3E3468',
     backgroundColor: '#000000',
   },
+  'NCCABB-WAY': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCCABB-WCU': {
     color: '#6E268B',
     backgroundColor: '#000000',
@@ -10387,6 +11343,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#0D0A03',
     backgroundColor: '#000000',
   },
+  'NCCABB-WIL': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'NCCABB-WILL': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -10394,6 +11354,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   'NCCABB-WIN': {
     color: '#9E0B0E',
     backgroundColor: '#000000',
+  },
+  'NCCABB-WIS': {
+    color: '#c32122',
+    backgroundColor: '#a00000',
   },
   'NCCABB-WISC': {
     color: '#c32122',
@@ -10562,6 +11526,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   'NFL-NYJ': {
     color: '#ffffff',
     backgroundColor: '#115740',
+  },
+  'NFL-OAK': {
+    color: '#A5ACAF',
+    backgroundColor: '#A5ACAF',
   },
   'NFL-PHI': {
     color: '#06424d',
@@ -11099,6 +12067,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#b38fcf',
     backgroundColor: '#000000',
   },
+  'WNBA-HOU': {
+    color: '#ce0e2d',
+    backgroundColor: '#0c2340',
+  },
   'WNBA-IND': {
     color: '#e03a3e',
     backgroundColor: '#002d62',
@@ -11335,6 +12307,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#ba0c2f',
   },
+  'WNCAAB-BART': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'WNCAAB-BATE': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -11416,6 +12392,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     backgroundColor: '#000000',
   },
   'WNCAAB-BMTA': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'WNCAAB-BNKS': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -11547,6 +12527,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#1E252B',
     backgroundColor: '#1E252B',
   },
+  'WNCAAB-CAMR': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'WNCAAB-CAN': {
     color: '#dda50f',
     backgroundColor: '#004a81',
@@ -11556,6 +12540,14 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     backgroundColor: '#8e959a',
   },
   'WNCAAB-CARV': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'WNCAAB-CAT': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'WNCAAB-CATH': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -11663,6 +12655,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#f56600',
   },
+  'WNCAAB-CLOW': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'WNCAAB-CLRN': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -11707,7 +12703,15 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'WNCAAB-CNCU': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'WNCAAB-CNIA': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'WNCAAB-CNSU': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -11763,6 +12767,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#a2aaad',
     backgroundColor: '#0c2340',
   },
+  'WNCAAB-CONV': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'WNCAAB-COPP': {
     color: '#ffd204',
     backgroundColor: '#2e3192',
@@ -11782,6 +12790,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   'WNCAAB-CP': {
     color: '#eed897',
     backgroundColor: '#1E4D2B',
+  },
+  'WNCAAB-CRC': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
   },
   'WNCAAB-CREI': {
     color: '#6cadde',
@@ -11824,6 +12836,14 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     backgroundColor: '#000000',
   },
   'WNCAAB-CSM': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'WNCAAB-CSMB': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'WNCAAB-CSSB': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -11951,7 +12971,15 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'WNCAAB-DMCA': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'WNCAAB-DMNY': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'WNCAAB-DOAN': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -12083,9 +13111,17 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffc423',
     backgroundColor: '#002d61',
   },
+  'WNCAAB-EU': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'WNCAAB-EVAN': {
     color: '#ef6f00',
     backgroundColor: '#663399',
+  },
+  'WNCAAB-EVU': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
   },
   'WNCAAB-EWU': {
     color: '#abb4bc',
@@ -12104,6 +13140,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     backgroundColor: '#003366',
   },
   'WNCAAB-FAUL': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'WNCAAB-FAYU': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -12182,6 +13222,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   'WNCAAB-FRMU': {
     color: '#ffffff',
     backgroundColor: '#000000',
+  },
+  'WNCAAB-FRST': {
+    color: '#FCC917',
+    backgroundColor: '#BA0C2F',
   },
   'WNCAAB-FRU': {
     color: '#ffffff',
@@ -12286,6 +13330,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   'WNCAAB-GT': {
     color: '#ffffff',
     backgroundColor: '#b3a369',
+  },
+  'WNCAAB-GTKY': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
   },
   'WNCAAB-GTWN': {
     color: '#001c58',
@@ -12431,6 +13479,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ff5f05',
     backgroundColor: '#13294b',
   },
+  'WNCAAB-ILLC': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'WNCAAB-ILST': {
     color: '#ffe716',
     backgroundColor: '#CE1126',
@@ -12446,6 +13498,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   'WNCAAB-IONA': {
     color: '#f0ab00',
     backgroundColor: '#6f2c3e',
+  },
+  'WNCAAB-IOW': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
   },
   'WNCAAB-IOWA': {
     color: '#fcd116',
@@ -12470,6 +13526,14 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   'WNCAAB-IUIN': {
     color: '#d59f0f',
     backgroundColor: '#A81F30',
+  },
+  'WNCAAB-IUK': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'WNCAAB-IUN': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
   },
   'WNCAAB-IUS': {
     color: '#ffffff',
@@ -12503,6 +13567,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#6c6f70',
     backgroundColor: '#9e1b32',
   },
+  'WNCAAB-JOHNSMIA': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'WNCAAB-JSP': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -12532,6 +13600,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     backgroundColor: '#004b87',
   },
   'WNCAAB-KCC': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'WNCAAB-KCU': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -12607,6 +13679,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ebebeb',
     backgroundColor: '#000000',
   },
+  'WNCAAB-LANE': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'WNCAAB-LAS': {
     color: '#ffce00',
     backgroundColor: '#003356',
@@ -12666,6 +13742,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   'WNCAAB-LIB': {
     color: '#b72025',
     backgroundColor: '#0a254e',
+  },
+  'WNCAAB-LICH': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
   },
   'WNCAAB-LIFE': {
     color: '#ffffff',
@@ -12775,6 +13855,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'WNCAAB-LYNN': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'WNCAAB-M-OH': {
     color: '#ffffff',
     backgroundColor: '#c41230',
@@ -12804,6 +13888,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     backgroundColor: '#000000',
   },
   'WNCAAB-MATC': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'WNCAAB-MCK': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -12840,7 +13928,7 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     backgroundColor: '#080808',
   },
   'WNCAAB-MERC': {
-    color: '#ffffff',
+    color: '#182752',
     backgroundColor: '#000000',
   },
   'WNCAAB-MGA': {
@@ -12876,6 +13964,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     backgroundColor: '#000000',
   },
   'WNCAAB-MILE': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'WNCAAB-MILG': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -12916,6 +14008,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     backgroundColor: '#000000',
   },
   'WNCAAB-MLLY': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'WNCAAB-MLN': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -13035,6 +14131,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'WNCAAB-MSUM': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'WNCAAB-MTST': {
     color: '#bc955c',
     backgroundColor: '#00205c',
@@ -13051,11 +14151,19 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'WNCAAB-MUMO': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'WNCAAB-MUR': {
     color: '#002148',
     backgroundColor: '#000e00',
   },
   'WNCAAB-MUW': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'WNCAAB-MVC': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -13126,6 +14234,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   'WNCAAB-ND': {
     color: '#c99700',
     backgroundColor: '#062340',
+  },
+  'WNCAAB-NDDN': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
   },
   'WNCAAB-NDMD': {
     color: '#ffffff',
@@ -13227,6 +14339,14 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#492f92',
   },
+  'WNCAAB-NWCH': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'WNCAAB-NWD': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'WNCAAB-NWST': {
     color: '#ed6118',
     backgroundColor: '#492F91',
@@ -13240,6 +14360,14 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     backgroundColor: '#000000',
   },
   'WNCAAB-NYCA': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'WNCAAB-NYCL': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'WNCAAB-NYNP': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -13274,6 +14402,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   'WNCAAB-OHIO': {
     color: '#ffffff',
     backgroundColor: '#154734',
+  },
+  'WNCAAB-OHVAL': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
   },
   'WNCAAB-OKCU': {
     color: '#ffffff',
@@ -13415,6 +14547,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'WNCAAB-PRB': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'WNCAAB-PRES': {
     color: '#194896',
     backgroundColor: '#990134',
@@ -13487,6 +14623,14 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#c2c3c0',
     backgroundColor: '#BC1515',
   },
+  'WNCAAB-RCKH': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'WNCAAB-RCU': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'WNCAAB-RDPH': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -13510,6 +14654,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   'WNCAAB-RGV': {
     color: '#e1732d',
     backgroundColor: '#dc6000',
+  },
+  'WNCAAB-RHDS': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
   },
   'WNCAAB-RIC': {
     color: '#ffffff',
@@ -13551,6 +14699,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'WNCAAB-RUN': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'WNCAAB-RUST': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -13578,6 +14730,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   'WNCAAB-SAOK': {
     color: '#ffffff',
     backgroundColor: '#000000',
+  },
+  'WNCAAB-SAV': {
+    color: '#f78f1e',
+    backgroundColor: '#280298',
   },
   'WNCAAB-SBU': {
     color: '#70261D',
@@ -13695,6 +14851,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'WNCAAB-SHIP': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'WNCAAB-SHOU': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -13718,6 +14878,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   'WNCAAB-SIUE': {
     color: '#eb1c23',
     backgroundColor: '#080808',
+  },
+  'WNCAAB-SJLI': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
   },
   'WNCAAB-SJSU': {
     color: '#ffb81a',
@@ -13752,6 +14916,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     backgroundColor: '#000000',
   },
   'WNCAAB-SON': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'WNCAAB-SOR': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -13871,6 +15039,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'WNCAAB-SWMS': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'WNCAAB-SWU': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -13930,6 +15102,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   'WNCAAB-TEX': {
     color: '#ffffff',
     backgroundColor: '#af5c37',
+  },
+  'WNCAAB-THI': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
   },
   'WNCAAB-THMU': {
     color: '#ffffff',
@@ -14007,6 +15183,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'WNCAAB-TUTX': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'WNCAAB-TVCA': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -14051,6 +15231,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#3D2777',
   },
+  'WNCAAB-UAM': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'WNCAAB-UAPB': {
     color: '#eaaa00',
     backgroundColor: '#e0aa0f',
@@ -14075,6 +15259,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#f2a900',
     backgroundColor: '#2774ae',
   },
+  'WNCAAB-UCM': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'WNCAAB-UCME': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -14093,6 +15281,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   },
   'WNCAAB-UCSD': {
     color: '#ffcd00',
+    backgroundColor: '#000000',
+  },
+  'WNCAAB-UCWV': {
+    color: '#ffffff',
     backgroundColor: '#000000',
   },
   'WNCAAB-UF': {
@@ -14151,12 +15343,24 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ad860a',
     backgroundColor: '#000000',
   },
+  'WNCAAB-UMDB': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'WNCAAB-UMES': {
     color: '#b5b7ba',
     backgroundColor: '#5c2301',
   },
+  'WNCAAB-UMFK': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'WNCAAB-UML': {
     color: '#cf1f2f',
+    backgroundColor: '#000000',
+  },
+  'WNCAAB-UMMA': {
+    color: '#ffffff',
     backgroundColor: '#000000',
   },
   'WNCAAB-UMO': {
@@ -14239,11 +15443,19 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#000000',
   },
+  'WNCAAB-UNOH': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'WNCAAB-UNT': {
     color: '#ffffff',
     backgroundColor: '#068f33',
   },
   'WNCAAB-UNTD': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'WNCAAB-UNTN': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -14257,6 +15469,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
   },
   'WNCAAB-UPST': {
     color: '#008545',
+    backgroundColor: '#000000',
+  },
+  'WNCAAB-URB': {
+    color: '#ffffff',
     backgroundColor: '#000000',
   },
   'WNCAAB-URI': {
@@ -14423,6 +15639,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#13b5ea',
     backgroundColor: '#00205b',
   },
+  'WNCAAB-VRHS': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'WNCAAB-VSU': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -14440,6 +15660,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     backgroundColor: '#000000',
   },
   'WNCAAB-VTSL': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'WNCAAB-VTSR': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },
@@ -14563,6 +15787,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     color: '#ffffff',
     backgroundColor: '#e13a3e',
   },
+  'WNCAAB-WLDF': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
   'WNCAAB-WLMT': {
     color: '#ffffff',
     backgroundColor: '#000000',
@@ -14624,6 +15852,10 @@ export const ColorsTeamEnum: Record<string, { color: string; backgroundColor: st
     backgroundColor: '#000000',
   },
   'WNCAAB-WSGA': {
+    color: '#ffffff',
+    backgroundColor: '#000000',
+  },
+  'WNCAAB-WSLY': {
     color: '#ffffff',
     backgroundColor: '#000000',
   },

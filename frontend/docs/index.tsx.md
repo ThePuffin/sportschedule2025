@@ -4,7 +4,7 @@
 
 The **Game of the Day** tab (also called "Programme du jour") displays all games for a selected date, grouped by hour. It allows filtering by league, team, favorites, bookmarks, and supports live score updates.
 
-For a date **strictly before today**, the day is no longer grouped by hour but **by league**: the screen fetches `GET /games/league-day/:gameDate`, which returns one section per league. Within each league, games involving favorite teams appear first, bookmarked games next, and all remaining games last; each priority group is ordered from oldest to most recent. The star **FAVORITES** chip can still filter each section client-side. See `getGamesFromApi`, `visibleLeagueGroups` and `visibleSections`.
+For a date **strictly before today**, the day is grouped **by league only when every game of the day is finished**: the screen fetches `GET /games/league-day/:gameDate`, which returns one section per league. "Finished" includes `FINAL`, `FINISHED`, `DELAYED` (interrupted / delayed) and matches whose raw status is `POSTPONED` or `CANCELLED`. If some games are still in progress (e.g. US games played late in the day while the local date has already rolled over), or if no game has started yet (all scheduled), the screen falls back to the **hourly** grouping instead (`GET /games/hour/:gameDate`). Within each league section, games involving favorite teams appear first, bookmarked games next, and all remaining games last; each priority group is ordered from oldest to most recent. The star **FAVORITES** chip can still filter each section client-side. See `getGamesFromApi`, `visibleLeagueGroups` and `visibleSections`.
 
 ## Selection stability
 
@@ -19,9 +19,10 @@ The team selector uses the stable callback identifier `teamsOfDay`. `Selector` c
 - **League filter** via `FilterSlider` (ALL, star FAVORITES, BOOKMARKS, specific leagues)
 - **Star FAVORITES chip** — filters the displayed day to favorite-team games, for **past, scheduled and in-progress** dates alike; positioned between ALL and BOOKMARKS, and dimmed/non-clickable when the displayed day has no favorite game
 - **Team filter** via `TeamFilter` (search icon + slider)
+- **Three score visibility modes** — show every score, hide every score behind each card's eye button, or show non-favorite scores while keeping favorite-team scores hidden until revealed; applies to live and past games, with reveals shared across tabs for the current app session
 - **Live score updates** every 30 seconds via `fetchLiveScores`
 - **Games grouped by hour** with status sections in a fixed order — **In Progress, Final, Scheduled (by hour), Ended** — for **today and upcoming** dates
-- **Games grouped by league** — for **past** dates (league sections come from the API; games within each section prioritize favorite teams, then bookmarks, then remaining games, with each group ordered oldest to newest)
+- **Games grouped by league** — for **past dates where every game is finished** (`FINAL`, `FINISHED`, `DELAYED`, or raw status `POSTPONED`/`CANCELLED`) (league sections come from the API; games within each section prioritize favorite teams, then bookmarks, then remaining games, with each group ordered oldest to newest). When some games are still in progress, or no game has started yet, the day is displayed **grouped by hour** instead, exactly like today/upcoming dates.
 - **Favorite teams sorting** — favorite-team games appear before bookmarked games and remaining games on past dates
 - **Bookmark selection** — select up to 10 games
 - **Retry mechanism** — auto-retries fetching when no games are found
@@ -37,7 +38,7 @@ The team selector uses the stable callback identifier `teamsOfDay`. `Selector` c
 | `userLeagues`             | `League[]`             | User's selected leagues                                |
 | `favoriteTeams`           | `string[]`             | Favorite team IDs                                      |
 | `activeFilter`            | `string`               | Active filter: `ALL`, league, `FAVORITES`, `BOOKMARKS` |
-| `showScores`              | `boolean`              | Whether to show scores                                 |
+| `scoreVisibility`         | `ScoreVisibility`      | Score mode: `show`, `hide`, or `hide-favorites`; persisted locally and to Firestore |
 | `gamesSelected`           | `GameFormatted[]`      | Bookmarked games (max 10)                              |
 | `teamSelectedId`          | `string`               | Selected team filter                                   |
 | `dateLimits`              | `{ minDate, maxDate }` | Min/max selectable dates                               |
@@ -47,7 +48,7 @@ The team selector uses the stable callback identifier `teamsOfDay`. `Selector` c
 | `closestRequestRef`       | `Ref<string>`          | Dedupe key (date + leagues + team + filter) of the last `closest` request |
 | `dateAccordionExpanded`   | `boolean`              | Whether the date filter accordion is open. Defaults to `true` (open on every screen size) |
 | `leagueAccordionExpanded` | `boolean`              | Whether the league filter accordion is open. Defaults to `width >= ACCORDION_MAX_WIDTH` — closed on medium screens (so only the date filter is open there), open on large screens |
-| `leagueDayGroups`         | `LeagueDayGroup[]`     | League-grouped payload of a **past day** (from `/games/league-day`): one entry per league |
+| `leagueDayGroups`         | `LeagueDayGroup[]`     | League-grouped payload of a **past day** (from `/games/league-day`): one entry per league. Only populated when every game of that past day is finished (`FINAL`, `FINISHED`, `DELAYED`, or raw `POSTPONED`/`CANCELLED`); empty when some games are still in progress or none have started (the hourly view is used instead). |
 
 ## Key Functions
 
@@ -107,6 +108,10 @@ Called when the user changes the league/filter:
 - `ALL`: resets to all user leagues
 - `FAVORITES` / `BOOKMARKS`: shows all leagues
 - Specific league: filters to that league
+
+### `handleScoreToggle(value)`
+
+Sets and persists the index score display mode. `show` displays all scores, `hide` hides all scores until revealed on each card, and `hide-favorites` shows non-favorite scores while requiring the eye button to reveal favorite-team scores. The mode applies equally to in-progress and past games and is shared with the favorites modal and other tabs. Dispatches `scoresUpdated` so already-mounted cards refresh immediately.
 
 ### `handleTeamSelectionChange(teamId)`
 
@@ -206,6 +211,7 @@ Leagues with no active games today + `BOOKMARKS` while no bookmarked game is sch
 3. `visibleSections` holds the rendered sections: `visibleLeagueGroups` for a past day, `visibleGamesByHour` otherwise
 4. Live scores update every 30 seconds while the tab is focused (past days: refreshed inside `leagueDayGroups` via `refreshLeagueGroups`)
 5. UI renders one accordion per section
+6. The selected score visibility mode is passed through each accordion to its game cards, saved to cache / Firestore, and broadcast to mounted cards on other tabs
 
 ## Star FAVORITES Chip (client-side, no refetch)
 

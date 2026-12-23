@@ -10,6 +10,7 @@ The **Calendar** tab (also called "Agenda") displays games for multiple selected
 - **Team reorder modal** — reorder teams via drag-and-drop
 - **Date range picker** — select a start and end date via `DateRangePicker`
 - **Home/Away game toggle** — filter to home games, away games, or all
+- **Score visibility** — follows the shared score mode (show all, hide all, or hide favorite-team scores); eye-button reveals are shared across tabs for the current app session
 - **Swipe gesture** — swipe left/right on the page to cycle through home / all / away filters
 - **Hidden teams** — hide specific teams from the display
 - **Bookmarked games modal** — view and manage selected games, including past games retained in
@@ -18,7 +19,13 @@ The **Calendar** tab (also called "Agenda") displays games for multiple selected
   remove that single game from the favorites; the bookmark pill on the card removes it
   directly. Selection mode allows multiple cards to be selected and removed together; a separate
   labelled "delete selection" button removes those games, while the labelled "delete all favorites"
-  button clears the entire bookmarked list.
+  button clears the entire bookmarked list. Its "Add to my calendar" action opens a second modal
+  offering two separate actions: export all selected matches as `.ics`, or enable/disable automatic
+  native calendar synchronization. The sync action is visible but disabled on web. The export warns
+  that repeated imports may duplicate events in some calendar apps; individual game details retain
+  their single-game `.ics` action.
+- **Native calendar sync** — edits to the bookmarked list notify the app-wide sync service, which
+  maintains the user's dedicated `Skedall games` calendar when enabled in the Connection tab.
 - **Firestore sync** — teams, games, and date range synced to user account
 - **Uniform top bar** — the `PageHeader` is rendered inside the sticky filter zone (the `ThemedView` painted with the page `backgroundColor`: `#F0F0F0` light / `#121212` dark), exactly like `index.tsx` and `schedule.tsx`. It previously sat directly on the root `ThemedView`, so the area behind the logo bar used the raw theme background (`#fff` / `#151718`) and looked lighter than on the other tabs.
 
@@ -37,10 +44,14 @@ The **Calendar** tab (also called "Agenda") displays games for multiple selected
 | `dateRange`           | `{ startDate, endDate }` | Selected date range               |
 | `reorderModalVisible` | `boolean`                | Team reorder modal visibility     |
 | `gamesModalVisible`   | `boolean`                | Bookmarked games modal visibility |
+| `calendarOptionsModalVisible` | `boolean`         | Add-to-calendar options modal visibility |
 | `bulkSelectedGames`   | `GameFormatted[]`        | Bookmarked games selected for bulk removal |
 | `isTeamAccordionOpen` | `boolean`                | Team filter accordion state. Defaults to `true` (open on every screen size) |
 | `isDateAccordionOpen` | `boolean`                | Date range accordion state. Defaults to `true` (open on every screen size) |
 | `datepickerOpen`      | `boolean`                | Whether the calendar datepicker modal is open |
+| `focusCount`          | `number`                 | Incremented by `useFocusEffect` each time the tab gains focus to re-trigger auto-scroll |
+| `isLoading`           | `boolean`                | Whether a `GET /games/filter` request is currently in flight |
+| `stickyHeaderHeight`  | `number`                 | Measured pixel height of the sticky filter header passed to `Accordion` for mobile scroll offset |
 
 ## Key Functions
 
@@ -120,7 +131,21 @@ Saves the reordered team selection.
 
 ### `handleClearGamesSelection()`
 
-Clears all bookmarked games.
+Clears all bookmarked games and notifies the native calendar sync service to remove their events.
+
+### `openCalendarOptions()` / `handleExportAllFavorites()`
+
+Replaces the direct export action with an "Add to my calendar" options modal. The modal can export
+all bookmarks to one `.ics` file or enable/disable automatic sync using a separate action button.
+The sync action shares its state with the Connection tab and is disabled on web.
+
+### ICS export
+
+The options modal exports the full stored bookmark list as one `.ics` file. On iOS and Android it
+uses the native share sheet; on web it downloads the file. Stable event UIDs may help calendar apps
+recognize repeated imports, but deduplication is app-dependent. Automatic native sync is the
+reliable option for keeping events up to date. The Game Details modal continues to export a single
+game.
 
 ### `swipePanResponder`
 
@@ -132,6 +157,17 @@ A `PanResponder` created with `useMemo` that detects horizontal swipes on the pa
 Only horizontal swipes are captured (ignores vertical scroll) via `onMoveShouldSetPanResponder`. It also checks `isScrollingHorizontallyRef` (mirroring `isScrollingHorizontally` from `HorizontalScrollContext`) and refuses to capture the gesture when the user is scrolling horizontally inside a `FilterSlider`, preventing accidental filter changes. IMPORTANT: `swipePanResponder.panHandlers` are attached ONLY to the `View` wrapping the games cards (`displayAccordions()`), NOT to the root view — so swipes starting in the filter zone (team slider, date picker, buttons) can never change the home/away filter. Only swipes starting on the cards count.
 
 ## Key Memoized Values
+
+### `visibleGamesByDate`
+
+Sorted list of `{ date, gamesForDate }` entries within `dateRange` whose games are active (`isActive !== false`), match `filteredTeamsSelected`, and are not excluded by `hiddenTeams`. Shared by `displayAccordions()` and `scrollTargetId` so auto-scroll only targets rendered cards.
+
+### `scrollTargetId`
+
+Returns the `uniqueId` of the closest visible game to the current date, filtering `visibleGamesByDate` by `homeGameVisibility` before calling `getClosestCalendarGameId`:
+- The upcoming game with the earliest start time at or after now
+- Falls back to the most recent past game if no upcoming game exists
+- Returns `null` if no valid visible games are available
 
 ### `filteredTeamsSelected`
 
@@ -158,7 +194,10 @@ teams.
 2. Fetches all teams from API, plus the selectable-teams list used to restrict the picker
 3. Fetches games for selected teams within the date range
 4. Displays accordions per date, filtered by hidden teams and home/away visibility
-5. Team changes, date changes, and game selections sync to Firestore
+5. **Auto-scroll to nearest date**: After `isLoading` becomes `false` and whenever `scrollTargetId` changes or the tab gains focus (`focusCount`), waits for the target card to have non-zero layout dimensions (retrying briefly if the tab or layout is still settling) and scrolls it into view below the measured `stickyHeaderHeight` (`filtersHeaderHeight` on `Accordion`)
+6. Game cards read the shared score visibility preference; hidden scores remain concealed until the card's eye button is pressed, and a revealed game's state is restored across tab navigation for the current session
+6. Team changes, date changes, and game selections sync to Firestore. Bookmark changes also notify
+   native calendar sync immediately when it is enabled.
 
 ## Accordion Label Behavior
 

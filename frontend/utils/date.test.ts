@@ -1,4 +1,5 @@
 import {
+  getGameEndType,
   getRecentForm,
   hasNoTimeLeftOnClock,
   isGameAwaitingFinalization,
@@ -286,5 +287,38 @@ describe("isGameAwaitingFinalization with a silent feed", () => {
         gameClock: "02:00",
       }),
     ).toBe(false);
+  });
+});
+
+describe("getGameEndType", () => {
+  it("prefers the persisted gameEndType field across all sports", () => {
+    expect(getGameEndType(game({ league: "NHL", gameEndType: "SO", gamePeriod: 4 }))).toBe("SO");
+    expect(getGameEndType(game({ league: "NHL", gameEndType: "OT" }))).toBe("OT");
+    expect(getGameEndType(game({ league: "MLS", gameEndType: "PEN" }))).toBe("PEN");
+    expect(getGameEndType(game({ league: "MLS", gameEndType: "AET" }))).toBe("AET");
+    expect(getGameEndType(game({ league: "MLB", gameEndType: "11 INN" }))).toBe("11 INN");
+  });
+
+  it("extracts ending types from legacy finished status strings", () => {
+    expect(getGameEndType(game({ league: "NHL", gameStatus: "Final/OT" }))).toBe("OT");
+    expect(getGameEndType(game({ league: "NHL", gameStatus: "Final/SO" }))).toBe("SO");
+    expect(getGameEndType(game({ league: "NBA", gameStatus: "Final/2OT" }))).toBe("2OT");
+    expect(getGameEndType(game({ league: "MLS", gameStatus: "FT-Pen" }))).toBe("PEN");
+    expect(getGameEndType(game({ league: "MLB", gameStatus: "Final/10" }))).toBe("10 INN");
+    expect(getGameEndType(game({ league: "MLB", gameStatus: "Final/7" }))).toBeNull();
+    expect(getGameEndType(game({ league: "NHL", gameStatus: "OT" }))).toBeNull();
+  });
+
+  it("falls back to unambiguous regulation period counts for legacy documents", () => {
+    expect(getGameEndType(game({ league: "NHL", gamePeriod: 4 }))).toBe("OT");
+    expect(getGameEndType(game({ league: "NHL", gamePeriod: 3 }))).toBeNull();
+    expect(getGameEndType(game({ league: "NBA", gamePeriod: 5 }))).toBe("OT");
+    expect(getGameEndType(game({ league: "NBA", gamePeriod: 6 }))).toBe("2OT");
+    expect(getGameEndType(game({ league: "NCAAB", gamePeriod: 3 }))).toBe("OT");
+    expect(getGameEndType(game({ league: "WNCAAB", gamePeriod: 4 }))).toBeNull();
+    expect(getGameEndType(game({ league: "NFL", gamePeriod: 5 }))).toBe("OT");
+    expect(getGameEndType(game({ league: "MLB", gamePeriod: 11 }))).toBe("11 INN");
+    expect(getGameEndType(game({ league: "MLS", gamePeriod: 4 }))).toBeNull();
+    expect(getGameEndType(game({ league: "OLYMPICS-MEN", gamePeriod: 4 }))).toBeNull();
   });
 });

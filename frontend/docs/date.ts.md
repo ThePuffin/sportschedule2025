@@ -79,6 +79,24 @@ provider never sent a score) in `CardLarge` and `GameModal`: a game still runnin
 interrupted by a rain delay past its duration is **not** awaiting finalization, and neither is a game
 whose feed simply updated 2 minutes ago.
 
+### `getGameEndType(game)`
+
+Returns the normalized extra-time ending label (e.g. `"OT"`, `"2OT"`, `"SO"`, `"AET"`, `"PEN"`,
+`"11 INN"`) for a finished game in any sport, or `null` when it ended in regulation or cannot be
+determined reliably.
+
+Resolution order:
+
+1. Explicit `game.gameEndType` persisted by the backend (distinguishes `OT`, multi-OT, `SO`, `AET`,
+   `PEN`, and baseball extra innings).
+2. Finished suffix embedded in `game.gameStatus` (e.g. `"Final/OT"`, `"Final/SO"`, `"FT-Pen"`,
+   `"Final/10"`). Ignores live statuses and shortened baseball games (`<= 9` innings).
+3. `game.gamePeriod` compared against unambiguous per-league regulation period counts for legacy
+   documents (`NHL`/`PWHL`/`NCAAMH`/`NCAAWH`: 3, `NBA`/`WNBA`/`WNCAAB`/`NFL`/`NCAAF`: 4, `NCAAB`: 2,
+   `MLB`/`NCCABB`: 9). Mixed-sport (Olympics) and soccer leagues are omitted so they rely on explicit
+   status data. Hockey period 5+ falls back to `"OT"` because shootout vs 2OT is ambiguous without
+   explicit metadata.
+
 ### `getRecentForm(results, teamId, limit = RECENT_FORM_LENGTH, excludeUniqueId?)`
 
 Builds the last `limit` results of `teamId`, **oldest first**, as `('W' | 'L' | 'D')[]`. Accepts both

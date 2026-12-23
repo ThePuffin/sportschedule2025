@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The **utils** file provides shared utility functions for random selection, favorite team management, ICS file generation, and multilingual translation.
+The **utils** file provides shared utility functions for random selection, favorite team management, ICS export aliases, and multilingual translation.
 
 ## Key Functions
 
@@ -32,24 +32,29 @@ Adds or removes a team from favorites:
 4. Syncs to Firestore if user is logged in
 5. Dispatches `favoritesUpdated` event
 
-### `generateICSFile({ homeTeam, awayTeam, startTimeUTC, arenaName, placeName })`
+### ICS export aliases
 
-Generates and downloads an `.ics` calendar file for a game:
-
-1. Validates `startTimeUTC`
-2. Creates ICS content with `BEGIN:VCALENDAR`, `VEVENT`, etc.
-3. Creates a Blob and triggers a download
-4. Sanitizes the filename
+`generateICSFile(match)` and `exportGamesToICS(matches)` preserve the existing call sites and
+delegate to [`icsExportService.ts`](./icsExportService.ts.md). The service generates RFC 5545
+content, downloads it on web, or writes and shares a temporary `.ics` file on iOS/Android.
 
 ### `translateFilterLabel(context)`
 
 Returns a localized label for filter sections (`league`, `team`, `date`, `league_team`). Supports: English, French, German, Spanish, Italian, Japanese, Korean, Dutch, Portuguese, Russian, Chinese.
+
+### `translateLeague(league)`
+
+Returns a localized label for a league code, so league chips / buttons show a translated name instead of the raw code (e.g. `OLYMPICS-MEN` / `OLYMPICS-WOMEN`). Supports the same 11 languages as `translateWord()` / `translateFilterLabel()`. Any other league falls back to the code with dashes replaced by spaces, uppercased; an unsupported device language falls back to English.
 
 ### `translateWord(word)`
 
 Returns a localized translation for a word/key. Supports the same languages as `translateFilterLabel`. Used for UI text like `all`, `gamesOfDay`, `filterTeams`, `inProgress`, etc.
 The Calendar favorites modal also uses localized labels for selecting/deselecting games and
 deleting all favorites.
+The `noExactResults` and `closestMatches` keys explain the fallback and label fuzzy team-search results.
+The `addToCalendar`, `enableCalendarSync`, `disableCalendarSync`, `nativeCalendarUnavailable`, and
+`icsDuplicateWarning` keys label the Calendar tab's export/sync options and explain platform
+availability and repeated-import duplicate behavior.
 
 ### `getWikipediaLanguage()`
 

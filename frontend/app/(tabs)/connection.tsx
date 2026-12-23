@@ -1,13 +1,18 @@
 import FavModal from '@/components/FavModal';
+import { CalendarOptionsModal } from '@/components/CalendarOptionsModal';
 import PageHeader from '@/components/PageHeader';
 import { ThemedText } from '@/components/ThemedText';
 import { ThemedView } from '@/components/ThemedView';
+import { useThemeColor } from '@/hooks/useThemeColor';
 import { getCache } from '@/utils/fetchData';
+import { subscribeToGameSelectionChanges } from '@/utils/gameSelectionEvents';
 import { flushSync, pushLocalDataToFirestore, syncOnLogin } from '@/utils/syncService';
 import { translateWord } from '@/utils/utils';
+import { GameFormatted } from '@/utils/types';
 import { Icon } from '@rneui/themed';
 import React, { useEffect, useState } from 'react';
 import { StyleSheet, TextInput, TouchableOpacity, View } from 'react-native';
+import { useNativeCalendarSyncSettings } from '@/hooks/useNativeCalendarSync';
 
 // Firebase Auth tools import
 import {
@@ -29,6 +34,15 @@ import { deleteDoc, doc } from 'firebase/firestore';
 import { auth, db } from '../../utils/firebaseConfig';
 
 export default function ConnectionScreen() {
+  const {
+    isSyncEnabled,
+    isSyncing,
+    isReady: isCalendarSyncReady,
+    isAvailable: isCalendarSyncAvailable,
+    errorMessage: calendarSyncError,
+    toggleCalendarSync,
+    downloadAllFavoritesIcs,
+  } = useNativeCalendarSyncSettings();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -39,8 +53,16 @@ export default function ConnectionScreen() {
   const [isRegistering, setIsRegistering] = useState(false);
   const [user, setUser] = useState<User | null>(null);
 
+  const textColor = useThemeColor({}, 'text');
+  const iconColor = useThemeColor({}, 'text');
+  const modalBackgroundColor = useThemeColor({ light: '#ffffff', dark: '#000' }, 'background');
+
   const [isFavModalOpen, setIsFavModalOpen] = useState(false);
   const [favoriteTeams, setFavoriteTeams] = useState<string[]>([]);
+  const [selectedMatchesCount, setSelectedMatchesCount] = useState(
+    () => getCache<GameFormatted[]>('gameSelected')?.length ?? 0,
+  );
+  const [calendarModalVisible, setCalendarModalVisible] = useState(false);
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
@@ -49,6 +71,14 @@ export default function ConnectionScreen() {
 
     // Unsubscribe from listener on unmount
     return () => unsubscribe();
+  }, []);
+
+  useEffect(() => {
+    const refreshSelectedMatchesCount = (): void => {
+      setSelectedMatchesCount(getCache<GameFormatted[]>('gameSelected')?.length ?? 0);
+    };
+    refreshSelectedMatchesCount();
+    return subscribeToGameSelectionChanges(refreshSelectedMatchesCount);
   }, []);
 
   //  Single unified function for both login and registration
@@ -218,12 +248,28 @@ export default function ConnectionScreen() {
   };
 
   return (
+<>
     <ThemedView style={{ flex: 1 }}>
       <PageHeader />
       <View style={styles.content}>
         <ThemedText>
           <h3>{!user ? translateWord('authentication') : translateWord('loggedInAs')}</h3>
         </ThemedText>
+
+        {isCalendarSyncAvailable && (
+          <View style={styles.calendarSyncSetting}>
+            <ThemedText style={styles.calendarSyncTitle}>{translateWord('nativeCalendarSync')}</ThemedText>
+            <ThemedText style={styles.calendarSyncDescription}>
+              {translateWord('syncBookmarkedMatches')}
+            </ThemedText>
+            {isSyncing && (
+              <ThemedText style={styles.calendarSyncDescription}>{translateWord('inProgress')}</ThemedText>
+            )}
+            {calendarSyncError && (
+              <ThemedText style={styles.calendarSyncError}>{calendarSyncError}</ThemedText>
+            )}
+          </View>
+        )}
 
         {/* Conditional Rendering block based on connection status */}
         {!user ? (
@@ -350,6 +396,24 @@ export default function ConnectionScreen() {
               <ThemedText style={styles.buttonText}>{translateWord('changePreferences')}</ThemedText>
             </TouchableOpacity>
 
+            {/* Calendar actions: open modal with distinct ICS export and native sync buttons */}
+            <TouchableOpacity
+              accessibilityRole="button"
+              accessibilityLabel={translateWord('addToCalendar')}
+              disabled={selectedMatchesCount === 0 && !isCalendarSyncAvailable}
+              onPress={() => setCalendarModalVisible(true)}
+              style={[
+                styles.button,
+                styles.exportCalendarButton,
+                (selectedMatchesCount === 0 && !isCalendarSyncAvailable) && styles.disabledCalendarButton,
+              ]}
+            >
+              <Icon name="calendar" type="font-awesome" size={20} color="#fff" style={styles.iconStyle} />
+              <ThemedText style={styles.buttonText}>
+                {translateWord('addToCalendar')}
+              </ThemedText>
+            </TouchableOpacity>
+
             <br />
 
             {/* Sign Out Button */}
@@ -378,6 +442,21 @@ export default function ConnectionScreen() {
         }}
       />
     </ThemedView>
+      <CalendarOptionsModal
+        visible={calendarModalVisible}
+        onClose={() => setCalendarModalVisible(false)}
+        selectedMatchesCount={selectedMatchesCount}
+        isSyncEnabled={isSyncEnabled}
+        isSyncing={isSyncing}
+        isCalendarSyncAvailable={isCalendarSyncAvailable}
+        isCalendarSyncReady={isCalendarSyncReady}
+        toggleCalendarSync={toggleCalendarSync}
+        downloadAllFavoritesIcs={downloadAllFavoritesIcs}
+        textColor={textColor}
+        iconColor={iconColor}
+        modalBackgroundColor={modalBackgroundColor}
+      />
+    </>
   );
 }
 
@@ -394,6 +473,35 @@ const styles = StyleSheet.create({
   innerContent: {
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  calendarSyncSetting: {
+    width: 280,
+    marginBottom: 20,
+    padding: 12,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#999',
+  },
+  calendarSyncText: {
+    flex: 1,
+    marginBottom: 8,
+  },
+  calendarSyncRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  calendarSyncTitle: {
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  calendarSyncDescription: {
+    fontSize: 13,
+    opacity: 0.8,
+  },
+  calendarSyncError: {
+    marginTop: 8,
+    color: '#DB4437',
+    fontSize: 13,
   },
   formContainer: {
     width: 280,
@@ -436,6 +544,17 @@ const styles = StyleSheet.create({
   },
   prefButton: {
     backgroundColor: '#5856D6', // A purple color for preferences
+  },
+  exportCalendarButton: {
+    backgroundColor: '#3157A4',
+    marginTop: 16,
+  },
+  calendarSyncButton: {
+    backgroundColor: '#475569',
+    marginTop: 10,
+  },
+  disabledCalendarButton: {
+    opacity: 0.4,
   },
   toggleContainer: {
     marginTop: 15,

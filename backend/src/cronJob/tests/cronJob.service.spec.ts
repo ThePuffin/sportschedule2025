@@ -30,8 +30,6 @@ describe('CronService', () => {
     getAllGames: jest.fn().mockResolvedValue([]),
     purgeStaleTeamsWithoutGames: jest.fn(),
     removeDuplicatesAndOlds: jest.fn().mockResolvedValue({ success: true }),
-    getLastRecoveryTimestamp: jest.fn().mockResolvedValue(null),
-    addRecoveryTimestamp: jest.fn().mockResolvedValue(undefined),
     isScoreRecoveryRunning: false,
     refreshUndecidedPlayoffSeries: jest.fn().mockResolvedValue({
       updated: 0,
@@ -216,12 +214,12 @@ describe('CronService', () => {
 
       await service.getOldGames();
 
-      expect(mockGameService.refreshUndecidedPlayoffSeries).toHaveBeenCalledTimes(
-        1,
-      );
-      expect(mockGameService.refreshUndecidedPlayoffSeries).toHaveBeenCalledWith(
-        10,
-      );
+      expect(
+        mockGameService.refreshUndecidedPlayoffSeries,
+      ).toHaveBeenCalledTimes(1);
+      expect(
+        mockGameService.refreshUndecidedPlayoffSeries,
+      ).toHaveBeenCalledWith(10);
       (Math.random as jest.Mock).mockRestore();
     });
   });
@@ -353,35 +351,14 @@ describe('CronService', () => {
   });
 
   describe('onModuleInit', () => {
-    it('schedules a season-gated recovery fetch (getAllGames with today) at restart — only if no recovery ran in the last 6h', async () => {
+    it('does not start a full league refresh during startup', async () => {
       jest.useFakeTimers();
       try {
         await service.onModuleInit();
         await jest.advanceTimersByTimeAsync(120000);
 
-        expect(mockGameService.getAllGames).toHaveBeenCalledWith(
-          false,
-          expect.any(Date),
-        );
-        expect(mockGameService.addRecoveryTimestamp).toHaveBeenCalled();
-        // the pre-existing 30 s score recovery also fires within the window
         expect(mockGameService.fetchGamesScores).toHaveBeenCalled();
-      } finally {
-        jest.useRealTimers();
-      }
-    });
-
-    it('skips the recovery fetch when a recovery timestamp is younger than 6h', async () => {
-      mockGameService.getLastRecoveryTimestamp.mockResolvedValueOnce(
-        new Date(), // recent recovery → skip
-      );
-      jest.useFakeTimers();
-      try {
-        await service.onModuleInit();
-        await jest.advanceTimersByTimeAsync(120000);
-
         expect(mockGameService.getAllGames).not.toHaveBeenCalled();
-        expect(mockGameService.addRecoveryTimestamp).not.toHaveBeenCalled();
       } finally {
         jest.useRealTimers();
       }
@@ -401,35 +378,37 @@ describe('CronService', () => {
       jest.useRealTimers();
     });
 
-    it('does not run before the 4 AM NY window', async () => {
+    it('does not run during the 4 AM-11 AM NY suspension', async () => {
       jest.useFakeTimers();
-      // 06:00Z = 02:00 America/New_York (EDT) — window still closed
-      jest.setSystemTime(new Date('2026-09-13T06:00:00Z'));
+      // 08:00Z = 04:00 America/New_York (EDT) — suspension begins
+      jest.setSystemTime(new Date('2026-09-13T08:00:00Z'));
 
       await service.refreshLeaguesOneByOne();
 
       expect(mockGameService.getLeagueGames).not.toHaveBeenCalled();
     });
 
-    it('does not run after the 11 AM NY window', async () => {
+    it('resumes after the 11 AM NY suspension', async () => {
       jest.useFakeTimers();
       // 16:00Z = 12:00 America/New_York (EDT) — window closed
       jest.setSystemTime(new Date('2026-09-13T16:00:00Z'));
 
       await service.refreshLeaguesOneByOne();
 
-      expect(mockGameService.getLeagueGames).not.toHaveBeenCalled();
+      expect(mockGameService.getLeagueGames).toHaveBeenCalledWith(
+        expect.objectContaining({ league: League.NHL, skipCascade: false }),
+      );
     });
 
     it('refreshes ONE league per tick in enum order (season-gated)', async () => {
       jest.useFakeTimers();
-      // 08:00Z = 04:00 America/New_York (EDT) — window opens
-      jest.setSystemTime(new Date('2026-09-13T08:00:00Z'));
+      // 06:00Z = 02:00 America/New_York (EDT) — outside the suspension
+      jest.setSystemTime(new Date('2026-09-13T06:00:00Z'));
       const seasonSpy = jest
-        .spyOn(utils, 'isCurrentSeason')
+        .spyOn(utils.seasonUtils, 'isCurrentSeason')
         .mockResolvedValue(true);
       const playoffsSpy = jest
-        .spyOn(utils, 'isPlayoffsPeriod')
+        .spyOn(utils.seasonUtils, 'isPlayoffsPeriod')
         .mockResolvedValue(false);
 
       await service.refreshLeaguesOneByOne();
@@ -456,11 +435,11 @@ describe('CronService', () => {
 
     it('skips recently-refreshed leagues without fetching (slot still consumed)', async () => {
       jest.useFakeTimers();
-      jest.setSystemTime(new Date('2026-09-13T08:00:00Z'));
+      jest.setSystemTime(new Date('2026-09-13T06:00:00Z'));
       // needRefresh governs the rotation (1/3/7-day freshness): NHL was
       // refreshed recently → skipped; NFL is stale → fetched.
       const needRefreshSpy = jest
-        .spyOn(utils, 'needRefresh')
+        .spyOn(utils.seasonUtils, 'needRefresh')
         .mockImplementation(async (league) => league === League.NFL);
 
       await service.refreshLeaguesOneByOne(); // NHL → fresh → skipped
@@ -477,12 +456,12 @@ describe('CronService', () => {
 
     it('does not claim the manual-refresh lock, so it cannot block an oldies recovery', async () => {
       jest.useFakeTimers();
-      jest.setSystemTime(new Date('2026-09-13T08:00:00Z'));
+      jest.setSystemTime(new Date('2026-09-13T06:00:00Z'));
       const seasonSpy = jest
-        .spyOn(utils, 'isCurrentSeason')
+        .spyOn(utils.seasonUtils, 'isCurrentSeason')
         .mockResolvedValue(true);
       const playoffsSpy = jest
-        .spyOn(utils, 'isPlayoffsPeriod')
+        .spyOn(utils.seasonUtils, 'isPlayoffsPeriod')
         .mockResolvedValue(false);
 
       await service.refreshLeaguesOneByOne();
@@ -499,12 +478,12 @@ describe('CronService', () => {
 
     it('stops once the list is complete until the next day', async () => {
       jest.useFakeTimers();
-      jest.setSystemTime(new Date('2026-09-13T08:00:00Z'));
+      jest.setSystemTime(new Date('2026-09-13T06:00:00Z'));
       const seasonSpy = jest
-        .spyOn(utils, 'isCurrentSeason')
+        .spyOn(utils.seasonUtils, 'isCurrentSeason')
         .mockResolvedValue(true);
       const playoffsSpy = jest
-        .spyOn(utils, 'isPlayoffsPeriod')
+        .spyOn(utils.seasonUtils, 'isPlayoffsPeriod')
         .mockResolvedValue(false);
       const total = Object.values(League).length;
 
@@ -513,13 +492,13 @@ describe('CronService', () => {
       }
       expect(mockGameService.getLeagueGames).toHaveBeenCalledTimes(total);
 
-      // Same day, after the 11 AM window → idle
-      jest.setSystemTime(new Date('2026-09-13T20:00:00Z'));
+      // Same day, during the 4 AM-11 AM NY suspension → idle
+      jest.setSystemTime(new Date('2026-09-13T14:00:00Z'));
       await service.refreshLeaguesOneByOne();
       expect(mockGameService.getLeagueGames).toHaveBeenCalledTimes(total);
 
-      // Next day, 4 AM NY window → new cycle from the top
-      jest.setSystemTime(new Date('2026-09-14T08:00:00Z'));
+      // Next day, outside the suspension → new cycle from the top
+      jest.setSystemTime(new Date('2026-09-14T06:00:00Z'));
       await service.refreshLeaguesOneByOne();
       expect(mockGameService.getLeagueGames).toHaveBeenCalledTimes(total + 1);
       expect(mockGameService.getLeagueGames).toHaveBeenLastCalledWith(
@@ -532,12 +511,12 @@ describe('CronService', () => {
 
     it('postpones a tick while the score recovery cycle runs (slot not consumed)', async () => {
       jest.useFakeTimers();
-      jest.setSystemTime(new Date('2026-09-13T08:00:00Z'));
+      jest.setSystemTime(new Date('2026-09-13T06:00:00Z'));
       const seasonSpy = jest
-        .spyOn(utils, 'isCurrentSeason')
+        .spyOn(utils.seasonUtils, 'isCurrentSeason')
         .mockResolvedValue(true);
       const playoffsSpy = jest
-        .spyOn(utils, 'isPlayoffsPeriod')
+        .spyOn(utils.seasonUtils, 'isPlayoffsPeriod')
         .mockResolvedValue(false);
       mockGameService.isScoreRecoveryRunning = true;
 

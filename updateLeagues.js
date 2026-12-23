@@ -68,6 +68,9 @@ async function updateData() {
       const teamsObj = {};
 
       const addTeam = (t) => {
+        // Skip teams from minor leagues (NAIA, NCAA D2, NCCAA)
+        const minorLeagues = ['NAIA', 'NCAAD2', 'NCCAA'];
+        if (minorLeagues.includes(t.league)) return;
         const key = t.uniqueId || t.id;
         const value = t.teamCommonName || t.name || t.displayName;
         if (key && value) teamsObj[key] = value;
@@ -100,6 +103,7 @@ async function updateData() {
       // --- Update university logos keyed by id only ---
       try {
         const collegeLeagues = ['NCAAF', 'NCAAB', 'NCCABB', 'WNCAAB'];
+// Minor leagues (NAIA, NCAA D2, NCCAA) - added for logo fallback support
         // Build the new logos map from the API (only non-empty college logos).
         const newLogos = {};
         regularTeams.forEach((t) => {
@@ -118,6 +122,21 @@ async function updateData() {
               newLogos[key] = logo;
             }
           }
+        });
+        // Process minor leagues (NAIA, NCAA D2, NCCAA) - add logos for teams without existing entries
+        const minorLeagues = ['NAIA', 'NCAAD2', 'NCCAA'];
+        minorLeagues.forEach(minLeague => {
+          const leagueTeams = regularTeams.filter(t => t.league === minLeague);
+          leagueTeams.forEach((t) => {
+            const key = (t.abbrev || '').toString().trim().toUpperCase();
+            if (!key) return;
+            // Only add if key doesn't already exist in newLogos
+            if (newLogos[key]) return;
+            const logo = t.teamLogo || '';
+            if (logo) {
+              newLogos[key] = logo;
+            }
+          });
         });
 
         // Merge with the existing file so we never remove a previously

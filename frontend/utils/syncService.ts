@@ -1,4 +1,5 @@
 import { doc, getDoc, serverTimestamp, setDoc } from 'firebase/firestore';
+import type { ScoreVisibility } from './types';
 import { getCache, saveCache } from './fetchData';
 import { db } from './firebaseConfig';
 
@@ -15,6 +16,7 @@ import { db } from './firebaseConfig';
 export const SYNC_KEYS = [
   'favoriteTeams',
   'leaguesSelected',
+  'scoreVisibility',
   'showScores',
   'showPreviousScores',
   'gameSelected',
@@ -29,6 +31,7 @@ export const SYNC_KEYS = [
 export interface SyncData {
   favoriteTeams?: string[];
   leaguesSelected?: string[];
+  scoreVisibility?: ScoreVisibility;
   showScores?: boolean;
   showPreviousScores?: boolean;
   gameSelected?: unknown[];
@@ -42,6 +45,9 @@ export interface SyncData {
 
 export const DEFAULT_DEBOUNCE_MS = 800;
 export const FIRESTORE_TIMEOUT_MS = 10000;
+
+const isScoreVisibility = (value: unknown): value is ScoreVisibility =>
+  value === 'hide' || value === 'hide-favorites' || value === 'show';
 
 // --- Debounce state (module-level so it survives component unmounts) ---
 let debounceTimer: ReturnType<typeof setTimeout> | null = null;
@@ -76,10 +82,17 @@ const executeFirestoreWithTimeout = async <T>(
  */
 export const readLocalData = (): SyncData => {
   const teamsSelectedRaw = getCache<{ uniqueId: string }[]>('teamsSelected') || [];
+  const cachedScoreVisibility = getCache<unknown>('scoreVisibility');
+  const scoreVisibility = isScoreVisibility(cachedScoreVisibility)
+    ? cachedScoreVisibility
+    : getCache<boolean>('showScores')
+      ? 'show'
+      : 'hide';
   return {
     favoriteTeams: getCache<string[]>('favoriteTeams') || [],
     leaguesSelected: getCache<string[]>('leaguesSelected') || [],
-    showScores: getCache<boolean>('showScores') ?? false,
+    scoreVisibility,
+    showScores: scoreVisibility !== 'hide',
     showPreviousScores: getCache<boolean>('showPreviousScores') ?? false,
     gameSelected: getCache<unknown[]>('gameSelected') || [],
     teamsSelected: teamsSelectedRaw.map((t) => t.uniqueId).filter(Boolean),
@@ -96,9 +109,15 @@ export const readLocalData = (): SyncData => {
  * Used when Firestore has data and takes priority over local cache.
  */
 export const applyFirestoreDataToLocal = (data: SyncData): void => {
+  const scoreVisibility = isScoreVisibility(data.scoreVisibility)
+    ? data.scoreVisibility
+    : data.showScores
+      ? 'show'
+      : 'hide';
   saveCache('favoriteTeams', data.favoriteTeams || []);
   saveCache('leaguesSelected', data.leaguesSelected || []);
-  saveCache('showScores', data.showScores ?? false);
+  saveCache('scoreVisibility', scoreVisibility);
+  saveCache('showScores', scoreVisibility !== 'hide');
   saveCache('showPreviousScores', data.showPreviousScores ?? false);
   saveCache('gameSelected', data.gameSelected || []);
   if (data.teamsSelectedLeagues) saveCache('teamsSelectedLeagues', data.teamsSelectedLeagues);
@@ -116,6 +135,7 @@ export const hasFirestoreData = (data: SyncData): boolean => {
   return (
     (Array.isArray(data.favoriteTeams) && data.favoriteTeams.length > 0) ||
     (Array.isArray(data.leaguesSelected) && data.leaguesSelected.length > 0) ||
+    isScoreVisibility(data.scoreVisibility) ||
     data.showScores !== undefined ||
     data.showPreviousScores !== undefined ||
     (Array.isArray(data.gameSelected) && data.gameSelected.length > 0) ||

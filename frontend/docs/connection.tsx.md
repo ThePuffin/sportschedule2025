@@ -12,6 +12,14 @@ The **Connection** tab (also called "Connexion" / "Mon Profil") handles user aut
 - **Sign out** — logs out the current user
 - **Account deletion** — permanently deletes user data from Firestore and Firebase Auth
 - **Preferences modal** — opens `FavModal` to manage favorite teams
+- **Native calendar sync controls** — enables or disables synchronization of bookmarked matches
+  with a dedicated `Skedall games` device calendar; available on iOS and Android. When logged in,
+  this is exposed as a dedicated button (label toggles between "Enable calendar sync" and
+  "Disable calendar sync") alongside the ICS export button in the profile section; a read-only
+  status line is shown for all users. This setting shares its state with the Add to my calendar
+  modal on the Calendar tab and the preferences modal.
+- **Favorite-match ICS export** — logged-in users can export all selected matches from this page;
+  the button is disabled when no matches are selected.
 - **Local data sync** — on registration, syncs local cache data to the new Firestore account
 
 ## State Variables
@@ -27,6 +35,10 @@ The **Connection** tab (also called "Connexion" / "Mon Profil") handles user aut
 | `user`            | `User \| null` | Current Firebase auth user                 |
 | `isFavModalOpen`  | `boolean`      | Favorite teams modal visibility            |
 | `favoriteTeams`   | `string[]`     | Favorite team IDs                          |
+| `selectedMatchesCount` | `number`   | Selected matches; refreshes on bookmark changes |
+
+Calendar sync state (`isSyncEnabled`, `isSyncing`, `isReady`, and any permission/sync error) is provided by
+`useNativeCalendarSyncSettings()` and rendered independently of account authentication.
 
 ## Key Functions
 
@@ -65,9 +77,26 @@ Switches between login and registration modes, clears confirm password.
 
 Opens the favorite teams preferences modal.
 
+### `handleDownloadAllFavorites()`
+
+Exports all current bookmarked matches as one `.ics` file. The action is disabled when the live
+selected-match count is zero and reports export errors to the user.
+
+### Native calendar sync
+
+The Connection tab calls `toggleCalendarSync()` from `useNativeCalendarSyncSettings()`. Enabling
+requests full calendar access and syncs the current `gameSelected` bookmarks; disabling removes
+tracked events. Calendar sync is local to the device and does not depend on signing in. When logged
+in, two distinct buttons are shown in the profile section: one to export all bookmarks to `.ics`
+(disabled when no matches are selected) and another to enable/disable automatic device-calendar
+sync (disabled while syncing or when native calendar is unavailable). The ICS export and sync
+button also appear in the preferences modal (`FavModal`).
+
 ## Data Flow
 
 1. On mount, subscribes to `onAuthStateChanged` to track user state
 2. If not logged in: shows login/registration form
-3. If logged in: shows profile info, preferences, sign out, and delete account buttons
+3. Shows a device calendar sync status line on iOS/Android; if logged in, also shows profile info,
+   preferences, the two distinct calendar buttons (ICS export and enable/disable sync), sign out,
+   and delete account buttons
 4. All auth operations sync relevant data to Firestore

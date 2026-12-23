@@ -953,6 +953,48 @@ export const fetchGames = async (
   );
 };
 
+export const fetchBookmarkedMatch = async (match: GameFormatted): Promise<GameFormatted> => {
+  const res = await fetchWithTimeout(
+    `${EXPO_PUBLIC_API_BASE_URL}/games/${encodeURIComponent(match.uniqueId)}`,
+  );
+  if (!res.ok) {
+    throw new Error(`Could not refresh bookmarked match ${match.uniqueId} (HTTP ${res.status}).`);
+  }
+
+  const responseData: unknown = await res.json();
+  if (typeof responseData !== 'object' || responseData === null || Array.isArray(responseData)) {
+    throw new Error(`The API returned invalid data for bookmarked match ${match.uniqueId}.`);
+  }
+  const data = responseData as Record<string, unknown>;
+  if (typeof data.uniqueId === 'string' && data.uniqueId !== match.uniqueId) {
+    throw new Error(`The API returned a different match for ${match.uniqueId}.`);
+  }
+
+  const startTimeUTC =
+    typeof data.startTimeUTC === 'string' ? data.startTimeUTC : match.startTimeUTC;
+  if (!Number.isFinite(new Date(startTimeUTC).getTime())) {
+    throw new Error(`The API returned an invalid start time for match ${match.uniqueId}.`);
+  }
+
+  const getScore = (value: unknown, fallback: number | null): number | null =>
+    value === null || (typeof value === 'number' && Number.isFinite(value)) ? value : fallback;
+  const getString = (value: unknown, fallback: string): string =>
+    typeof value === 'string' ? value : fallback;
+
+  return {
+    ...match,
+    startTimeUTC,
+    homeTeam: getString(data.homeTeam, match.homeTeam),
+    awayTeam: getString(data.awayTeam, match.awayTeam),
+    homeTeamScore: getScore(data.homeTeamScore, match.homeTeamScore),
+    awayTeamScore: getScore(data.awayTeamScore, match.awayTeamScore),
+    gameStatus: getString(data.gameStatus, match.gameStatus ?? ''),
+    arenaName: getString(data.arenaName, match.arenaName),
+    placeName: getString(data.placeName, match.placeName),
+    league: getString(data.league, match.league),
+  };
+};
+
 export const fetchLiveScores = async (
   gameIds: string[],
   signal?: AbortSignal,

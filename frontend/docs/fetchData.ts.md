@@ -192,6 +192,14 @@ Triggers a backend refresh for teams (POST).
 Fetches games for a specific date (no cache). Accepts an optional `AbortSignal` to
 cancel the request when the user navigates away or changes parameters.
 
+### `fetchBookmarkedMatch(match)`
+
+Fetches the current match record from `GET /games/:uniqueId`, then merges its current start time,
+status, scores, team names, venue, and league onto the locally bookmarked match. This lets native
+calendar reconciliation reflect reschedules and final scores while retaining frontend-only
+presentation fields from the saved game object. The caller handles a failed refresh using the
+cached match and surfaces the failure.
+
 ### `fetchLiveScores(gameIds, signal?)`
 
 Fetches live scores for a batch of game IDs (POST, 15s timeout). Accepts an optional

@@ -2,6 +2,64 @@
 
 > **📚 Per-file documentation:** For AI-readable documentation of backend modules, see the [docs](./docs/) directory. Each file has a matching Markdown explanation of its purpose, key features, responsibilities and data flow.
 
+## Added: Minor college league logo support (NAIA, NCAA D2, NCCAA) — logos only, no MongoDB storage
+
+Teams from lower-division college leagues (NAIA, NCAA D2, NCCAA) now have their logos collected and merged into `UniversityLogos.ts` / `UniversityLogos.tsx` during `POST /teams/refresh`, **without being stored in MongoDB**. This ensures their logos display correctly in the UI while keeping the database clean of non-D1 teams.
+
+- **`backend/src/utils/enum.ts`** — added `NAIA`, `NCAAD2`, `NCCAA` to the `League` enum so they are iterated during `getTeams()`.
+- **`backend/src/teams/teams.service.ts`** — `getTeams()` skips MongoDB storage for minor-league teams (`continue` in `MINOR_LEAGUES` set) but collects their logos into `minorLeagueLogos`; new `mergeMinorLeagueLogos()` writes them to both `UniversityLogos` files (additive-only).
+- **`backend/src/teams/teams.service.ts`** — `mergeLogosContent()` safety: **never overwrites an existing non-empty logo value**, preventing a lower-division logo from replacing a Division 1 logo that shares the same abbreviation.
+- **`backend/src/teams/tests/teams.service.spec.ts`** — updated logo merge tests to cover the no-overwrite safety rule and new-key addition.
+- **`backend/docs/utils/UniversityLogos.ts.md`** — new documentation file for the logo fallback map.
+- **`backend/docs/teams/teams.service.ts.md`** — documented minor-league handling, `mergeMinorLeagueLogos()`, and logo safety rule.
+- **`updateLeagues.js`** — filters out minor-league teams from Teams.tsx and merges their logos into `UniversityLogos.tsx`.
+
+## Added: `gameEndType` persistence for OT/SO/AET/PEN/extra-inning games across all sports
+
+Finished games that went beyond regulation now persist a dedicated optional `gameEndType` field
+(`"OT"`, `"2OT"`, `"SO"`, `"AET"`, `"PEN"`, `"11 INN"`, etc.) separately from `gameStatus`,
+preserving `gameStatus: "FINISHED"` and `TERMINAL_GAME_STATUSES` checks across every sport.
+
+- **`backend/src/utils/gameStatus.ts`** — added `resolveGameEndType()` with prioritized status
+  candidate matching (distinguishing `OT`, multi-OT, `SO`, `AET`, `PEN`, and baseball extra innings
+  `> 9`) plus an unambiguous per-league regulation period fallback when `isFinal` is true.
+- **`backend/src/utils/gameStatus.spec.ts`** — unit tests covering multi-sport status parsing,
+  candidate precedence, live/shortened-game rejection, and period fallbacks.
+- **`backend/src/games/schemas/game.schema.ts`**, **`backend/src/games/dto/create-game.dto.ts`**,
+  **`backend/src/utils/interface/game.ts`** — added optional `gameEndType` (and `gamePeriod` on DTO
+  and interface).
+- **`backend/src/utils/fetchData/espnAllData.ts`** — populated `gameEndType` in
+  `getEachTeamSchedule()`, `getESPNScores()` (detail and scoreboard paths), and `getESPNGameScore()`
+  using `[shortDetail, detail, name]`; also persisted `gamePeriod` in `getEachTeamSchedule()`.
+- **`backend/src/utils/fetchData/hockeyData.ts`** — populated `gameEndType` (distinguishing `OT`,
+  multi-OT, and `SO`) in `getNHLTeamschedule()` (from `periodDescriptor`), `getPWHLTeamschedule()`,
+  and `getPWHLScores()` (from `shootout` / `overtime` flags and `game_status` fallback).
+- **`backend/src/games/games.service.ts`** — protected `gameEndType` in `create()`, resolved and
+  saved it in `syncGameWithScore()` (tracking it for `dataChangedAt`), included it in oldies
+  `sameResult` deduplication so historical games backfill it, and selected it in
+  `findRecentFormGames()`.
+- **`backend/docs/utils/gameStatus.ts.md`** — documented `resolveGameEndType()`.
+
+## Fixed: US in-progress games missing for users ahead of UTC (midnight–1 AM local time)
+
+A user whose local date is ahead of UTC (e.g. France at UTC+1 in winter) opened the schedule for their local day while it was still the previous day in UTC. The day views (`GET /games/date/:gameDate` and `GET /games/league-day/:gameDate`) filtered strictly on `gameDate === requestedDate`, where `today`/`tomorrow` were computed with `toISOString()` (UTC). So at 00:00–01:00 French time (23:00–00:00 UTC) the backend returned only the next UTC day's games and omitted US games still in progress (6–7 PM EST = 23:00–00:00 UTC).
+
+- **`backend/src/games/games.service.ts`** — `findByDate()` and `_findEnrichedGamesForDay()` now also return today's UTC games that started within the last 3 h when the requested date is tomorrow's UTC date **and** it is 23:00+ UTC (so viewing a future date earlier in the evening does not surface in-progress games from the current UTC day).
+- **`backend/docs/games/games.service.ts.md`** — documented the `gameDate` filter behaviour including the new tomorrow clause.
+
+## Added: Local dev `USE_LOCAL_DATA` toggle for MongoDB connection
+
+In local development (`NODE_ENV === 'development'`), setting `USE_LOCAL_DATA=true` in `backend/.env`
+switches the Mongoose connection to `DATABASE_URI_LOCAL` (defaulting to `mongodb://localhost:27017/sportSchedule`,
+with optional `DATABASE_NAME_LOCAL`, `DATABASE_USER_LOCAL`, and `DATABASE_PASS_LOCAL` overrides
+falling back to `DATABASE_NAME`, `DATABASE_USER`, and `DATABASE_PASS`). When `USE_LOCAL_DATA` is
+absent or `false` — and always outside `development` — the backend connects to `DATABASE_URI`, keeping
+deployed environments unchanged.
+
+- **`backend/src/app.module.ts`** — switched `MongooseModule` to `forRootAsync` with `resolveDatabaseConfig(configService)`.
+- **`backend/src/app.module.spec.ts`** — unit tests covering absent/`false` `USE_LOCAL_DATA`, `USE_LOCAL_DATA=true`, `*_LOCAL` overrides, and non-development ignoring `USE_LOCAL_DATA`.
+- **`backend/docs/app.module.ts.md`** — documented `resolveDatabaseConfig` and `USE_LOCAL_DATA`.
+
 ## Fixed: Olympic country deduplication for GET /teams/league/:league
 
 The endpoint `GET /teams/league/:league` returned raw sport-specific entries for Olympic leagues (e.g. `OLYMPICS-HOCKEY-MEN-CAN` and `OLYMPICS-BASKETBALL-MEN-CAN`), causing countries with both hockey and basketball teams to be returned twice. The endpoint now applies `dedupOlympicTeams` (matching `GET /teams`), unifying country delegations into single `OLYMPICS-{GENDER}-{COUNTRY}` entries for both `OLYMPICS-MEN` and `OLYMPICS-WOMEN`. In addition, `TeamService.findOne` now resolves unified Olympic IDs to a representative team if queried directly.

@@ -1,6 +1,8 @@
 import { HomeGameFilter } from '@/components/HomeGameToggle';
 import { ButtonProps } from '@rneui/themed';
 
+export type ScoreVisibility = 'hide' | 'hide-favorites' | 'show';
+
 export interface GameFormatted {
   _id?: string;
   uniqueId: string;
@@ -41,6 +43,11 @@ export interface GameFormatted {
   gameStatus?: string;
   gameClock?: string;
   gamePeriod?: number;
+  /**
+   * Normalized ending type for finished games that went beyond regulation
+   * (e.g. `"OT"`, `"2OT"`, `"SO"`, `"AET"`, `"PEN"`, `"11 INN"`).
+   */
+  gameEndType?: string;
   seriesSummary?: string;
   seriesStatus?: string;
 }

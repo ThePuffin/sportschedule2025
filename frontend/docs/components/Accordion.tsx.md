@@ -29,6 +29,7 @@ The **Accordion** component displays a collapsible section with a title, an even
 | `showDate`            | `boolean`         | `false` | Show date on cards                     |
 | `disableToggle`       | `boolean`         | `false` | Disable collapse                       |
 | `showScores`          | `boolean`         | —       | Show scores on cards                   |
+| `hideFavoriteScores`  | `boolean`         | `false` | Hide favorite-team scores while showing other scores |
 | `gamesSelected`       | `GameFormatted[]` | —       | Bookmarked games                       |
 | `onSelection`         | `(game) => void`  | —       | Selection callback                     |
 | `onRemoveFromFavorites` | `(game) => void` | —      | Favorites modal: card press opens details |
@@ -50,6 +51,7 @@ Renders the game cards grid:
 - Maps each game to a `CardLarge` with:
   - `id="game-{uniqueId}"` for scroll targeting
   - `scrollMarginTop` based on sticky header height
+  - Score visibility options forwarded to each card
   - Selection state detection (matches by teams + UTC date/time)
   - Entry animation with staggered delay
   - `onRemoveFromFavorites` forwarded (wrapped with the current game) when provided, which

@@ -10,11 +10,25 @@ The **CardLarge** component displays a single game as a card with team logos, sc
 - **Score display** — shows scores with reveal button for hidden scores; the per-card
   "revealed" state is shared module-wide (`revealedGameKeys` set + `scoreRevealed`
   window event, same pattern as `scoresUpdated`), so revealing a score on one card
-  also reveals it on its duplicate (FAVORITES + league accordions on past days)
+  also reveals it on its duplicate (FAVORITES + league accordions on past days).
+  `hideFavoriteScores` can hide favorite-team scores (including live scores) while
+  leaving other scores visible; changing to a mode that hides a card resets its reveal.
+  Cards without an explicit score prop also read the persisted `scoreVisibility` preference
+  and refresh it when they receive the `scoresUpdated` event. Revealed game keys stay in
+  module memory for the app session, keyed by the unordered team pair and UTC start
+  hour rather than provider game ID, so the reveal is shared across tabs and restored
+  when a card remounts after navigation.
+- **Game end type badge (`OT`, `SO`, `AET`, `PEN`, `11 INN`, …)** — for finished games whose
+  score is visible (never when hidden/revealable and never while live), renders the label from
+  `getGameEndType(data)` centered above the score using `position: 'absolute'` inside the fixed
+  `height: 80` `centerScoreVs` container (`top: 2`, or `top: 6` in `verticalMode`), guaranteeing zero
+  vertical shift of the score between regulation and extra-time games.
 - **Live badge** — pulsing red dot for live games
 - **Game status** — displays period, clock, final, postponed, etc.
 - **Favorite stars** — add/remove favorite teams
 - **Bookmark** — select/deselect games (max 10), including games that have already started or finished
+- **Native calendar sync** — bookmark changes publish a cross-platform selection event so enabled
+  calendar sync immediately creates or removes the corresponding native calendar event
 - **Arena link** — clickable Google Maps link
 - **Game modal** — opens `GameModal` on card press
 - **Entry animation** — fade/scale/slide with IntersectionObserver
@@ -45,6 +59,7 @@ The **CardLarge** component displays a single game as a card with team logos, sc
 | `data`                  | `GameFormatted`         | —       | Game data                                               |
 | `showDate`              | `boolean`               | `false` | Show date in time text                                  |
 | `showScores`            | `boolean`               | —       | Show scores (overrides cache)                           |
+| `hideFavoriteScores`    | `boolean`               | `false` | Hide favorite-team scores while showing other scores   |
 | `forceShowScores`       | `boolean`               | `false` | Always show scores                                      |
 | `onSelection`           | `(game) => void`        | —       | Selection callback                                      |
 | `onRemoveFromFavorites` | `(game) => void`        | —       | Favorites mode: card press opens details, removal button |
@@ -63,12 +78,14 @@ The **CardLarge** component displays a single game as a card with team logos, sc
 ### `revealScore()`
 
 Marks the game revealed in the module-level `revealedGameKeys` set and dispatches
-a `scoreRevealed` window event (detail: the game key built from `uniqueId`, falling
-back to teams + `startTimeUTC`), then sets the local `scoreRevealed` state. Every
-card listens for the event and initializes from the set, so duplicates of the same
-game stay in sync. Called by the eye reveal button, the live-score link, the card
-press handler and the details opener. Toggling scores off clears the game's entry
-from the set.
+a `scoreRevealed` window event (detail: the sorted team IDs plus UTC date and
+start hour), then sets the local `scoreRevealed` state. Every card listens for
+the event and initializes from the set, so copies of the same game stay in sync
+even when their provider game IDs differ. Called by the eye reveal button, the live-score link, the card
+press handler and the details opener. The module-level set retains reveals across
+tab navigation for the current app session; it is not persisted between sessions.
+Entering a different hidden policy for the same mounted card clears its previous
+reveal, while mounting the card in the same hidden mode restores its session reveal.
 
 ### `internalHandleSelection()`
 
@@ -123,3 +140,4 @@ Interrupted/delayed games (`GameStatus.DELAYED`) are excluded from the live badg
    game, while the bookmark pill removes it directly. When bulk selection is enabled, only the
    checkbox toggles the selection; the rest of the card still opens details.
 5. Syncs selections to cache and Firestore
+6. Notifies the native calendar sync service after a bookmark change

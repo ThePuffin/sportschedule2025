@@ -986,4 +986,63 @@ describe("GameModal recent form (last 5 results)", () => {
       expect(formLabels(tree)).toHaveLength(0);
     });
   });
+
+  describe("game end type badge", () => {
+    it("displays OT and SO above the score for finished games", async () => {
+      mockedFetchResults.mockResolvedValue([]);
+
+      const otTree = await renderModalWithForm(
+        buildGame({
+          league: "NHL",
+          gameStatus: "FINISHED",
+          homeTeamScore: 4,
+          awayTeamScore: 3,
+          gameEndType: "OT",
+          startTimeUTC: new Date(Date.now() - 864e5).toISOString(),
+        }),
+      );
+      expect(otTree.root.findByProps({ testID: "modal-game-end-type" }).props.children).toBe("OT");
+
+      const soTree = await renderModalWithForm(
+        buildGame({
+          league: "NHL",
+          gameStatus: "FINISHED",
+          homeTeamScore: 3,
+          awayTeamScore: 2,
+          gameEndType: "SO",
+          startTimeUTC: new Date(Date.now() - 864e5).toISOString(),
+        }),
+      );
+      expect(soTree.root.findByProps({ testID: "modal-game-end-type" }).props.children).toBe("SO");
+    });
+
+    it("hides the badge for regulation or live games", async () => {
+      mockedFetchResults.mockResolvedValue([]);
+
+      const regTree = await renderModalWithForm(
+        buildGame({
+          league: "NHL",
+          gameStatus: "FINISHED",
+          homeTeamScore: 4,
+          awayTeamScore: 1,
+          gamePeriod: 3,
+          startTimeUTC: new Date(Date.now() - 864e5).toISOString(),
+        }),
+      );
+      expect(regTree.root.findAllByProps({ testID: "modal-game-end-type" })).toHaveLength(0);
+
+      const liveTree = await renderModalWithForm(
+        buildGame({
+          league: "NHL",
+          gameStatus: "2nd OT",
+          homeTeamScore: 3,
+          awayTeamScore: 3,
+          gamePeriod: 5,
+          gameEndType: "OT",
+          startTimeUTC: new Date(Date.now() - 2 * 3600e3).toISOString(),
+        }),
+      );
+      expect(liveTree.root.findAllByProps({ testID: "modal-game-end-type" })).toHaveLength(0);
+    });
+  });
 });

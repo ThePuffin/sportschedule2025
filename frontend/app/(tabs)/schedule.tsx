@@ -9,12 +9,14 @@ import { Colors } from '@/constants/Colors';
 import { useAuth } from '@/context/AuthContext';
 import { useFavoriteColor } from '@/hooks/useFavoriteColor';
 import { useThemeColor } from '@/hooks/useThemeColor';
+import { getClosestScheduleGameId } from '@/utils/scheduleScrollTarget';
 import { syncToFirestore } from '@/utils/syncService';
 import {
   getFilterAccordionLabel,
   getRandomTeamId,
   randomNumber,
   translateFilterLabel,
+  translateLeague,
   translateWord,
 } from '@/utils/utils';
 import { Ionicons } from '@expo/vector-icons';
@@ -155,6 +157,7 @@ export default function Schedule() {
   const ActionButtonRef = useRef<ActionButtonRef>(null);
   const [focusCount, setFocusCount] = useState(0);
   const accordionRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const scrollAfterSelectionRef = useRef(false);
 
   const teamsForSelector = useMemo(() => {
     return [...leagueTeams];
@@ -517,10 +520,18 @@ export default function Schedule() {
 
   const handleTeamSelectionChange = useCallback(
     async (teamSelectedId: string | string[]) => {
+      const finalTeamId = Array.isArray(teamSelectedId) ? teamSelectedId[0] : teamSelectedId;
+      const normalizedTeamId = finalTeamId === 'all' ? 'all' : getCanonicalTeamId(finalTeamId, teams);
+      const selectionChanged = normalizedTeamId !== teamSelected;
+      const filtersChanged = teamFilter !== '' || monthFilter.length > 0;
+      if (selectionChanged || filtersChanged) {
+        scrollAfterSelectionRef.current = true;
+      }
+      if (selectionChanged) {
+        setIsLoading(true);
+      }
       setTeamFilter('');
       setMonthFilter([]);
-      scrollToTopIfNeeded();
-      const finalTeamId = Array.isArray(teamSelectedId) ? teamSelectedId[0] : teamSelectedId;
       isInternalChange.current = true;
       router.setParams({ team: finalTeamId });
       if (finalTeamId === 'all') {
@@ -536,19 +547,29 @@ export default function Schedule() {
         syncToFirestore(user.uid, { teamSelected: finalTeamId });
       }
     },
-    [teams, leagueOfSelectedTeam, user, router, scrollToTopIfNeeded, storeTeamSelected, persistTeamForLeague],
+    [
+      teams,
+      teamSelected,
+      teamFilter,
+      monthFilter,
+      leagueOfSelectedTeam,
+      user,
+      router,
+      storeTeamSelected,
+      persistTeamForLeague,
+    ],
   );
 
   const handleTeamFilterChange = (teamSelectedId: string | string[]) => {
-    setTeamFilter(Array.isArray(teamSelectedId) ? teamSelectedId[0] : teamSelectedId);
-    scrollToTopIfNeeded();
+    const nextTeamFilter = Array.isArray(teamSelectedId) ? teamSelectedId[0] : teamSelectedId;
+    if (nextTeamFilter !== teamFilter) {
+      scrollAfterSelectionRef.current = true;
+      setTeamFilter(nextTeamFilter);
+    }
   };
 
   const handleLeagueSelectionChange = useCallback(
     async (leagueSelectedId: string | string[]) => {
-      setTeamFilter('');
-      setMonthFilter([]);
-      scrollToTopIfNeeded();
       const finalLeagueId = Array.isArray(leagueSelectedId) ? leagueSelectedId[0] : leagueSelectedId;
       isInternalChange.current = true;
       router.setParams({ league: finalLeagueId });
@@ -578,6 +599,13 @@ export default function Schedule() {
       if (team && team !== 'all') {
         team = getCanonicalTeamId(team, teams);
       }
+      const selectionChanged = finalLeagueId !== leagueOfSelectedTeam || team !== teamSelected;
+      if (selectionChanged) {
+        scrollAfterSelectionRef.current = true;
+        setIsLoading(true);
+      }
+      setTeamFilter('');
+      setMonthFilter([]);
       localStorage.setItem('teamSelected', team);
       router.setParams({ league: finalLeagueId, team: team });
       setTeamSelected(team);
@@ -587,7 +615,7 @@ export default function Schedule() {
         syncToFirestore(user.uid, { leagueSelected: finalLeagueId, teamSelected: team });
       }
     },
-    [teams, user, router, scrollToTopIfNeeded],
+    [teams, user, router, leagueOfSelectedTeam, teamSelected],
   );
   handleLeagueSelectionChangeRef.current = handleLeagueSelectionChange;
 
@@ -705,22 +733,12 @@ export default function Schedule() {
   }, [games, results, teamFilter, gamesTeamIds]);
 
   const scrollTargetId = useMemo(() => {
-    if (visibleGamesByMonth.length === 0) return null;
-
-    // Try to find the first upcoming game (without score)
-    for (const m of visibleGamesByMonth) {
-      const game = m.games.find((g) => g.homeTeamScore === null || g.awayTeamScore === null);
-      if (game) return game.uniqueId;
-    }
-
-    // If only results are displayed, target the last one
-    const lastMonth = visibleGamesByMonth[visibleGamesByMonth.length - 1];
-    if (lastMonth && lastMonth.games.length > 0) {
-      return lastMonth.games[lastMonth.games.length - 1].uniqueId;
-    }
-
-    return null;
-  }, [visibleGamesByMonth]);
+    const monthsToSearch =
+      monthFilter.length > 0
+        ? visibleGamesByMonth.filter(({ month }) => monthFilter.includes(month))
+        : visibleGamesByMonth;
+    return getClosestScheduleGameId(monthsToSearch.flatMap(({ games }) => games));
+  }, [visibleGamesByMonth, monthFilter]);
 
   const monthToFocusIndex = useMemo(() => {
     if (!scrollTargetId) return -1;
@@ -728,11 +746,17 @@ export default function Schedule() {
   }, [visibleGamesByMonth, scrollTargetId]);
 
   useEffect(() => {
-    if (showPreviousScores && teamFilter === '' && scrollTargetId && !isLoading && !monthFilter.length) {
+    const selectionChangePending = scrollAfterSelectionRef.current;
+    const shouldAutoScroll =
+      selectionChangePending || (showPreviousScores && teamFilter === '' && !monthFilter.length);
+    if (shouldAutoScroll && scrollTargetId && !isLoading) {
       const timer = setTimeout(() => {
         const el = document.getElementById(`game-${scrollTargetId}`);
         if (el && typeof el.scrollIntoView === 'function') {
           el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (selectionChangePending) {
+            scrollAfterSelectionRef.current = false;
+          }
         }
       }, 800);
       return () => clearTimeout(timer);
@@ -920,7 +944,6 @@ export default function Schedule() {
             showDate={true}
             animateEntry={true}
             delay={index * 15}
-            forceShowScores={true}
           />
         );
       }),
@@ -955,7 +978,10 @@ export default function Schedule() {
                     <FilterSlider
                       selectedFilter={leagueOfSelectedTeam}
                       onFilterChange={handleLeagueSelectionChange}
-                      availableLeagues={leagues}
+                      data={leagues.map((l) => ({
+                        label: translateLeague(l),
+                        value: l,
+                      }))}
                     />
                   </ThemedElements>
                   <ThemedElements style={{ marginTop: 10, marginBottom: 10 }}>
@@ -1125,8 +1151,6 @@ export default function Schedule() {
               showDate={true}
               showTime={true}
               isCounted={true}
-              showScores={true}
-              forceShowScores={true}
               filtersHeaderHeight={stickyFiltersHeight}
             />
           </div>

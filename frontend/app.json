@@ -13,6 +13,7 @@
     },
     "android": {
       "name": "SkedAll",
+      "permissions": ["android.permission.READ_CALENDAR", "android.permission.WRITE_CALENDAR"],
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#ffffff"
@@ -21,11 +22,17 @@
     "web": {
       "name": "SkedAll",
       "bundler": "metro",
-      "output": "static",
+      "output": "single",
       "favicon": "./assets/images/logo512.png"
     },
     "plugins": [
       "expo-router",
+      [
+        "expo-calendar",
+        {
+          "calendarPermission": "Allow SkedAll to read and update your calendars to sync bookmarked matches."
+        }
+      ],
       [
         "expo-splash-screen",
         {

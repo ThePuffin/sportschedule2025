@@ -20,6 +20,7 @@ export default function Accordion({
   disableToggle = false,
   onRetry,
   showScores,
+  hideFavoriteScores,
   gamesSelected,
   onSelection,
   onRemoveFromFavorites,
@@ -34,6 +35,7 @@ export default function Accordion({
   AccordionProps & {
     onRetry?: () => void;
     showScores?: boolean;
+    hideFavoriteScores?: boolean;
     onSelection?: (game: GameFormatted) => void;
     forceShowScores?: boolean;
   }
@@ -102,6 +104,7 @@ export default function Accordion({
             showDate={showDate}
             showButtons={true}
             showScores={showScores}
+            hideFavoriteScores={hideFavoriteScores}
             forceShowScores={forceShowScores}
             onSelection={onSelection}
             onRemoveFromFavorites={onRemoveFromFavorites ? () => onRemoveFromFavorites(game) : undefined}

@@ -9,6 +9,7 @@ import {
   refreshGamesLeague as refreshGamesLeagueApi,
   refreshTeams as refreshTeamsApi,
 } from '@/utils/fetchData';
+import { translateLeague } from '@/utils/utils';
 import { Stack } from 'expo-router';
 import React, { useEffect, useRef, useState } from 'react';
 import { Image, ScrollView, View, useWindowDimensions } from 'react-native';
@@ -292,7 +293,7 @@ export default function GameofTheDay() {
                     <ThemedText
                       style={{ color: '#fff', fontSize: 16, marginRight: 10, textAlign: 'center', flexShrink: 1 }}
                     >
-                      {league.replace('-', ' ').toUpperCase()}
+                      {translateLeague(league)}
                     </ThemedText>
                     <Image
                       source={leagueLogos[league.toUpperCase() as keyof typeof leagueLogos] || leagueLogos.DEFAULT}

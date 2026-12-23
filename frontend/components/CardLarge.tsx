@@ -2,11 +2,18 @@ import { ThemedText } from '@/components/ThemedText';
 import { maxFavoritesNumber } from '@/constants/Constants';
 import { GameStatus, leagueLogos } from '@/constants/enum';
 import { useAuth } from '@/context/AuthContext';
-import { getGamesStatus, isGameAwaitingFinalization } from '@/utils/date';
+import { getGameEndType, getGamesStatus, isGameAwaitingFinalization } from '@/utils/date';
 import { getCache, saveCache } from '@/utils/fetchData';
+import { emitGameSelectionChanged } from '@/utils/gameSelectionEvents';
 import { syncToFirestore } from '@/utils/syncService';
-import { CardsProps, GameFormatted, Team } from '@/utils/types';
+import { CardsProps, GameFormatted, Team, type ScoreVisibility } from '@/utils/types';
 import { addFavoriteTeam, translateWord } from '@/utils/utils';
+import {
+  getScoreRevealGameKey,
+  shouldHideFavoriteGameScore,
+  shouldResetRevealedScore,
+  type ScoreRevealPolicy,
+} from '@/utils/scoreVisibility';
 import { Card } from '@rneui/base';
 import { Icon } from '@rneui/themed';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
@@ -22,21 +29,17 @@ import {
   useWindowDimensions,
 } from 'react-native';
 import GameModal from './GameModal';
+import { isScoreVisibility } from './ScoreToggle';
 
 /**
  * Games duplicated across accordions (FAVORITES + league group) render two
- * separate `CardLarge` instances. A module-level set keeps the per-game
- * "score revealed" (eye button) state shared so revealing the score on one
- * card reveals it on its duplicate too. Cross-instance sync goes through the
- * `scoreRevealed` window event (detail: `{ gameKey }`), following the same
- * pattern as the `scoresUpdated` / `favoritesUpdated` events below.
+ * separate `CardLarge` instances. A module-level set keyed by team pair and
+ * UTC start hour keeps the per-game "score revealed" state shared across cards
+ * and tabs, even when provider game IDs differ. Cross-instance sync goes
+ * through the `scoreRevealed` window event (detail: `{ gameKey }`).
  */
 const revealedGameKeys = new Set<string>();
 const SCORE_REVEALED_EVENT = 'scoreRevealed';
-
-function getGameKey(data: GameFormatted): string {
-  return data.uniqueId || `${data.homeTeamId}-${data.awayTeamId}-${data.startTimeUTC}`;
-}
 
 function markGameRevealed(gameKey: string): void {
   revealedGameKeys.add(gameKey);
@@ -86,6 +89,7 @@ export default function CardLarge({
   data,
   showDate = false,
   showScores: propShowScores,
+  hideFavoriteScores,
   forceShowScores = false,
   onSelection,
   onRemoveFromFavorites,
@@ -98,7 +102,7 @@ export default function CardLarge({
   showTime = false,
   delay = 0,
   homeGameVisibility = 'all',
-}: Readonly<CardsProps & { showTime?: boolean; showScores?: boolean; delay?: number }>) {
+}: Readonly<CardsProps & { showTime?: boolean; showScores?: boolean; hideFavoriteScores?: boolean; delay?: number }>) {
   const { user } = useAuth();
   let { homeTeamShort, awayTeamShort } = data;
   const {
@@ -149,8 +153,13 @@ export default function CardLarge({
     const cached = getCache<Team[]>('teamsSelected') || [];
     return cached.map((t) => t.uniqueId);
   });
+  const [cachedScoreVisibility, setCachedScoreVisibility] = useState<ScoreVisibility | null>(() => {
+    const cached = getCache<unknown>('scoreVisibility');
+    return isScoreVisibility(cached) ? cached : null;
+  });
   const [showScores, setShowScores] = useState<boolean>(() => {
     if (propShowScores !== undefined) return propShowScores;
+    if (cachedScoreVisibility !== null) return cachedScoreVisibility !== 'hide';
     const cached = getCache<boolean>('showScores');
     return cached ?? true;
   });
@@ -165,7 +174,12 @@ export default function CardLarge({
     if (propShowScores !== undefined) return;
 
     const updateScores = () => {
-      setShowScores(getCache<boolean>('showScores') ?? true);
+      const cached = getCache<unknown>('scoreVisibility');
+      const visibility = isScoreVisibility(cached) ? cached : null;
+      setCachedScoreVisibility(visibility);
+      setShowScores(
+        visibility !== null ? visibility !== 'hide' : getCache<boolean>('showScores') ?? true,
+      );
     };
     if (globalThis.window !== undefined) {
       globalThis.window.addEventListener('scoresUpdated', updateScores);
@@ -174,7 +188,11 @@ export default function CardLarge({
   }, [propShowScores]);
 
   const [modalVisible, setModalVisible] = useState(false);
-  const gameKey = getGameKey(data);
+  const gameKey = getScoreRevealGameKey(data);
+  const scoreRevealPolicyRef = useRef<{
+    gameKey: string;
+    policy: 'show' | 'hide' | 'hide-favorites';
+  } | null>(null);
   const [scoreRevealed, setScoreRevealed] = useState(
     () => revealedGameKeys.has(gameKey),
   );
@@ -256,6 +274,11 @@ export default function CardLarge({
   }, [hasBeenSeen, animateEntry, fadeAnim, scaleAnim, translateYAnim, delay]);
 
   const isFavorite = favoriteTeams.includes(homeTeamId) || favoriteTeams.includes(awayTeamId);
+  const effectiveHideFavoriteScores =
+    hideFavoriteScores ??
+    (propShowScores === undefined && cachedScoreVisibility !== null
+      ? cachedScoreVisibility === 'hide-favorites'
+      : undefined);
   const isOneTeamInSelection = teamsSelectedIds.includes(homeTeamId) || teamsSelectedIds.includes(awayTeamId);
 
   // Details mode: the card lives inside the favorites (bookmarks) modal. Tapping
@@ -313,6 +336,7 @@ export default function CardLarge({
 
     setGamesSelected(newSelection);
     saveCache('gameSelected', newSelection);
+    emitGameSelectionChanged();
     if (globalThis.window !== undefined) {
       globalThis.window.dispatchEvent(new Event('gamesSelectedUpdated'));
     }
@@ -376,13 +400,19 @@ export default function CardLarge({
   }, [gameKey]);
 
   useEffect(() => {
-    if (!showScores) {
+    const policy: ScoreRevealPolicy = !showScores
+      ? 'hide'
+      : effectiveHideFavoriteScores && isFavorite
+        ? 'hide-favorites'
+        : 'show';
+    const currentPolicy = { gameKey, policy };
+    const shouldResetReveal = shouldResetRevealedScore(scoreRevealPolicyRef.current, currentPolicy);
+    if (shouldResetReveal) {
       revealedGameKeys.delete(gameKey);
-      setScoreRevealed(false);
-    } else if (revealedGameKeys.has(gameKey)) {
-      setScoreRevealed(true);
     }
-  }, [showScores, gameKey]);
+    setScoreRevealed(!shouldResetReveal && revealedGameKeys.has(gameKey));
+    scoreRevealPolicyRef.current = currentPolicy;
+  }, [showScores, effectiveHideFavoriteScores, isFavorite, gameKey]);
 
   const hasScore = homeTeamScore != null && awayTeamScore != null;
   const status = getGamesStatus(data);
@@ -401,6 +431,12 @@ export default function CardLarge({
         !gameStatus.toUpperCase().includes('ENDED')) ||
       (hasScore && isToday && status !== GameStatus.FINAL && status !== GameStatus.FINISHED)) &&
     diffHours < 5;
+  const shouldHideFavoriteScores = shouldHideFavoriteGameScore({
+    showScores,
+    isFavorite,
+    isLive,
+    hideFavoriteScores: effectiveHideFavoriteScores,
+  });
 
   useEffect(() => {
     if (isLive) {
@@ -640,7 +676,12 @@ export default function CardLarge({
   const stadiumSearch = arenaName.replace(/\s+/g, '+') + ',' + placeName.replace(/\s+/g, '+');
 
   const shouldShowReveal =
-    hasScore && !forceShowScores && (!showScores || (showScores && isFavorite && !isLive)) && !scoreRevealed;
+    hasScore && !forceShowScores && (!showScores || shouldHideFavoriteScores) && !scoreRevealed;
+
+  const gameEndTypeLabel =
+    hasScore && !isLive && (status === GameStatus.FINISHED || status === GameStatus.FINAL)
+      ? getGameEndType(data)
+      : null;
 
   const centerScoreVs = (
     <View style={{ height: 80, justifyContent: 'center', alignItems: 'center' }}>
@@ -648,7 +689,7 @@ export default function CardLarge({
           <TouchableOpacity
             style={styles.revealButton}
             onPress={(e) => {
-              e.stopPropagation();
+              e.stopPropagation?.();
               revealScore();
             }}
           >
@@ -658,7 +699,19 @@ export default function CardLarge({
             </ThemedText>
           </TouchableOpacity>
         ) : hasScore ? (
-          <View style={styles.scoreRow}>
+          <>
+            {gameEndTypeLabel && (
+              <ThemedText
+                lightColor="#475569"
+                darkColor="#94a3b8"
+                style={[styles.gameEndTypeLabel, verticalMode && { top: 6 }]}
+                pointerEvents="none"
+                testID="card-game-end-type"
+              >
+                {gameEndTypeLabel}
+              </ThemedText>
+            )}
+            <View style={styles.scoreRow}>
             <ThemedText
               lightColor="#0f172a"
               darkColor="#ffffff"
@@ -680,7 +733,8 @@ export default function CardLarge({
             >
               {homeTeamScore}
             </ThemedText>
-          </View>
+            </View>
+          </>
         ) : (
           <ThemedText
             lightColor="#475569"
@@ -984,7 +1038,7 @@ export default function CardLarge({
                       darkColor="#94a3b8"
                       style={[styles.recordText, verticalMode && { marginLeft: 10, marginTop: 0, height: 'auto' }]}
                     >
-                      {(forceShowScores || (showScores && !isFavorite) || scoreRevealed ? awayTeamRecord : '\u00A0') ||
+                      {(forceShowScores || (showScores && !shouldHideFavoriteScores) || scoreRevealed ? awayTeamRecord : '\u00A0') ||
                         '\u00A0'}
                     </ThemedText>
                   )}
@@ -1066,7 +1120,7 @@ export default function CardLarge({
                       darkColor="#94a3b8"
                       style={[styles.recordText, verticalMode && { marginLeft: 10, marginTop: 0, height: 'auto' }]}
                     >
-                      {(forceShowScores || (showScores && !isFavorite) || scoreRevealed ? homeTeamRecord : '\u00A0') ||
+                      {(forceShowScores || (showScores && !shouldHideFavoriteScores) || scoreRevealed ? homeTeamRecord : '\u00A0') ||
                         '\u00A0'}
                     </ThemedText>
                   )}
@@ -1212,6 +1266,17 @@ const styles = StyleSheet.create({
   scoreRow: {
     flexDirection: 'row',
     alignItems: 'center',
+  },
+  gameEndTypeLabel: {
+    position: 'absolute',
+    top: 2,
+    left: 0,
+    right: 0,
+    textAlign: 'center',
+    fontSize: 10,
+    lineHeight: 12,
+    fontWeight: '700',
+    letterSpacing: 0.5,
   },
   scoreNumber: {
     fontSize: 40,

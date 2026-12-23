@@ -2,6 +2,204 @@
 
 > **📚 Per-file documentation:** For detailed AI-readable documentation of each file, see the [`frontend/docs/`](./docs/) directory. Each file has a corresponding `.md` file explaining its purpose, features, state, functions, and data flow.
 
+## Added: Minor college league logo support in `UniversityLogos.tsx` (NAIA, NCAA D2, NCCAA)
+
+Lower-division college team logos are now merged into `UniversityLogos.tsx` during `POST /teams/refresh`, without storing those teams in MongoDB. This allows their logos to display correctly in the UI.
+
+- **`frontend/constants/UniversityLogos.tsx`** — merged with minor-league logos (additive-only, never overwrites existing non-empty values).
+- **`backend/src/utils/enum.ts`** — added `NAIA`, `NCAAD2`, `NCCAA` to the `League` enum.
+- **`backend/src/teams/teams.service.ts`** — `getTeams()` skips MongoDB storage for minor-league teams; `mergeMinorLeagueLogos()` writes logos to frontend mirror.
+- **`updateLeagues.js`** — filters out minor-league teams from Teams.tsx and merges their logos into `UniversityLogos.tsx`.
+
+## Added: Extra-time ending badge (`OT` / `SO` / `AET` / `PEN` / extra innings) on cards and modal
+
+Finished games that went beyond regulation now show their ending label (distinguishing `OT`,
+multi-OT, `SO`, `AET`, `PEN`, and baseball extra innings across all sports) centered above the
+score on both `CardLarge` and `GameModal`. The badge uses `position: 'absolute'` so the score never
+shifts vertically between regulation and extra-time games, and it stays hidden on `CardLarge` when
+the score itself is hidden to avoid spoilers.
+
+### Changes
+
+- **`frontend/utils/types.tsx`** — added optional `gameEndType?: string` to `GameFormatted`.
+- **`frontend/utils/date.ts`** — added `getGameEndType(game)` (persisted `gameEndType` first, then
+  legacy finished status suffix parsing, then unambiguous per-league `gamePeriod` fallback).
+- **`frontend/components/CardLarge.tsx`** — rendered `gameEndTypeLabel` with `position: 'absolute'`
+  inside the fixed `height: 80` `centerScoreVs` box (`top: 2`, `top: 6` in `verticalMode`) only when
+  scores are visible and the game is finished.
+- **`frontend/components/GameModal.tsx`** — rendered `gameEndTypeLabel` with `position: 'absolute'`
+  (`top: -16`) inside `scoreContainer` for finished games.
+- **`frontend/utils/date.test.ts`** and **`frontend/components/__tests__/GameModal-test.tsx`** —
+  added unit tests for `getGameEndType` and modal badge rendering.
+- **`frontend/docs/types.tsx.md`**, **`frontend/docs/date.ts.md`**,
+  **`frontend/docs/components/CardLarge.tsx.md`**, **`frontend/docs/components/GameModal.tsx.md`** —
+  updated documentation.
+
+## Fixed: League-grouped past-day view only when every game is finished
+
+On the Game of the Day tab, a past date was always rendered grouped by league (`GET /games/league-day`). When some games of that day were still in progress (e.g. US games played late in the day while the local date had already rolled over), the in-progress games disappeared because the league-grouped payload replaced the hourly view entirely. The screen now falls back to the **hourly** view for a past day unless every game of that day is finished (`FINAL`, `FINISHED`, `DELAYED`/interrupted, or raw `POSTPONED`/`CANCELLED`), so in-progress games remain visible. If no game has started yet (all scheduled), the hourly view is also used.
+
+- **`frontend/app/(tabs)/index.tsx`** — `getGamesFromApi()` checks whether every game of a past day is finished (including `DELAYED`, `POSTPONED`, `CANCELLED`) before showing the league grouping; otherwise it fetches and renders the hourly view. `visibleSections` uses league grouping only when `leagueDayGroups` is non-empty, otherwise the hourly groups.
+- **`frontend/docs/index.tsx.md`** — documented the conditional league grouping and the `leagueDayGroups` state.
+
+## Fixed: Calendar auto-scroll to the nearest game on focus and mobile layout
+
+Arriving on the Calendar tab (especially in mobile layout) could stay at the top or scroll behind
+the sticky filter header for four reasons: `useFocusEffect` unconditionally reset `ScrollView` to
+`y: 0` while the auto-scroll effect never re-ran on tab focus, `scrollTargetId` was computed from
+unfiltered `games` instead of currently visible games, `getGamesFromApi()` did not gate auto-scroll
+on request completion, and `<Accordion>` did not receive the sticky header height for mobile
+`scrollMarginTop`.
+
+### Changes
+
+- **`frontend/app/(tabs)/calendar.tsx`** — replaced the focus scroll-to-top reset with a
+  `focusCount` counter, tracked `isLoading` with a request sequence guard in `getGamesFromApi()`,
+  shared `visibleGamesByDate` between `displayAccordions()` and `scrollTargetId` (including
+  `homeGameVisibility`), measured `stickyHeaderHeight` via `onLayout` and passed it to `<Accordion>`,
+  and retried `scrollIntoView` briefly until the target card is laid out.
+- **`frontend/docs/calendar.tsx.md`** — documented `focusCount`, `isLoading`, `stickyHeaderHeight`,
+  `visibleGamesByDate`, filtered `scrollTargetId`, and the focus/layout-aware auto-scroll flow.
+
+## Added: Device calendar sync and bookmark ICS export
+
+Users can enable local calendar synchronization from the Connection tab. Bookmarked Agenda matches
+are reconciled into a dedicated `Skedall games` calendar using Expo Calendar, with AsyncStorage-backed
+calendar/event mappings, iOS 17 full-access permission handling, and Android local-calendar
+configuration. Bookmark additions/removals are delivered immediately; launch and foreground
+reconciliation is throttled to five minutes. Users can also share/export the existing single-game
+ICS action or all bookmarked games as one ICS file without enabling sync. The Agenda's
+"Add to my calendar" modal offers both export and the same automatic-sync button shown on the
+Connection page; it presents separate export and sync action buttons. The preferences modal and
+signed-in profile page also expose ICS export and native-sync controls through two separate action
+buttons — one to export all bookmarks to `.ics`, another to enable/disable automatic device-calendar
+sync — so the user can choose between the two distinct behaviors. Export buttons are disabled
+when no matches are bookmarked. The export warns that repeated `.ics` imports are not deduplicated
+consistently by calendar apps.
+
+The current backend does not provide a favorite-matches list endpoint. `gameSelected` bookmarks
+(local cache, mirrored through Firestore) are therefore the synchronization source of truth;
+individual bookmark records are refreshed from the existing `GET /games/:uniqueId` route. The
+frontend match model has no end-time field, so calendar and ICS events use a three-hour fallback
+duration.
+
+### Changes
+
+- **`frontend/utils/nativeCalendarService.ts`** and
+  **`frontend/hooks/useNativeCalendarSync.ts`** — implement native calendar creation, reconciliation,
+  permissions, lifecycle sync, and the settings provider.
+- **`frontend/utils/gameSelectionEvents.ts`**, **`frontend/components/CardLarge.tsx`**,
+  **`frontend/app/(tabs)/calendar.tsx`**, and **`frontend/app/(tabs)/_layout.tsx`** — notify the
+  app-wide service about bookmark changes on all platforms.
+- **`frontend/utils/icsExportService.ts`** — generates standards-compliant single-game and
+  all-favorites ICS exports with deterministic UIDs and RFC 5545 line folding.
+- **`frontend/utils/utils.tsx`**, **`frontend/components/GameModal.tsx`**, and
+  **`frontend/app/(tabs)/calendar.tsx`** — preserve existing ICS actions via shared service aliases;
+  add the Agenda's export/sync options modal and localized duplicate-import warning.
+- **`frontend/components/FavModal.tsx`** and **`frontend/app/(tabs)/connection.tsx`** — expose
+  selected-match ICS export and shared native-sync controls in the preferences modal and signed-in
+  profile page.
+- **`frontend/app.json`** — configure calendar usage descriptions and Android read/write permissions.
+- **`frontend/docs/`** — document sync behavior and platform setup.
+- **`frontend/utils/nativeCalendarService.test.ts`** and
+  **`frontend/utils/icsExportService.test.ts`** — cover native cleanup and ICS validity edge cases.
+
+## Added: Translated league labels (Olympic men/women)
+
+League chips and the refresh screen now display short translated league labels instead of the raw code. `OLYMPICS-MEN` and `OLYMPICS-WOMEN` are rendered as the commonly used abbreviation per language (e.g. French `JO H` / `JO F`, English `OG M` / `OG W`, Spanish `JJOO M` / `JJOO W`, etc.), so users no longer see `OLYMPICS-MEN` / `OLYMPICS-WOMEN` verbatim. Any other league keeps its previous display format (code with dashes replaced by spaces, uppercased), and an unsupported device language falls back to English.
+
+### Changes
+
+- **`frontend/utils/utils.tsx`** — `translateLeague(league)` now returns short per-language abbreviations for `OLYMPICS-MEN` / `OLYMPICS-WOMEN` (JO, OG, OS, JJOO, GO, 五輪, 올림픽, OS, JO, ОИ, 奥运 + gender initial); other leagues fall back to `code.replace('-', ' ').toUpperCase()`.
+- **`frontend/app/(tabs)/schedule.tsx`** — league `FilterSlider` now passes `data` with `label: translateLeague(l)` instead of the raw `availableLeagues` codes.
+- **`frontend/app/refresh.tsx`** — per-league refresh buttons now render `translateLeague(league)` instead of `league.replace('-', ' ').toUpperCase()`.
+- **`frontend/docs/utils.tsx.md`** — documents `translateLeague()`.
+
+## Changed: Revealed scores persist across tab navigation for the session
+
+The shared revealed-game set now survives a card remount instead of being cleared
+when the user navigates between tabs. Revealing a game on the index, Schedule, or
+Calendar therefore reveals that same game on the other pages during the current
+app session. Reveals remain in memory only and are not persisted across sessions.
+The shared key uses the unordered team pair and UTC start date/hour rather than
+the provider's match ID, so pages can recognize the same game even when their
+IDs differ.
+
+### Changes
+
+- **`frontend/components/CardLarge.tsx`** — restores a game's revealed state from
+  the session-level set when the card mounts and keeps duplicate cards synchronized.
+- **`frontend/utils/scoreVisibility.ts`** and
+  **`frontend/utils/scoreVisibility.test.ts`** — define and test the shared
+  team/date/hour game identity and when a hidden-mode change resets a reveal.
+- **`frontend/docs/components/CardLarge.tsx.md`**, **`frontend/docs/scoreVisibility.ts.md`**,
+  **`frontend/docs/index.tsx.md`**, **`frontend/docs/schedule.tsx.md`**, and
+  **`frontend/docs/calendar.tsx.md`** — document session-wide reveal behavior.
+
+## Fixed: Shared score visibility on Schedule and Calendar
+
+Schedule's game cards explicitly forced every score to show, bypassing the
+shared score preference. Those overrides are removed so Schedule cards use the
+same hide-all and hide-favorites behavior as the index. The index now broadcasts
+score preference changes so already-mounted cards on Calendar and other tabs
+update immediately. In hidden modes, each card's eye button still reveals its
+score.
+
+### Changes
+
+- **`frontend/app/(tabs)/schedule.tsx`** — lets game cards use the persisted score
+  visibility preference rather than forcing scores visible.
+- **`frontend/app/(tabs)/index.tsx`** — dispatches `scoresUpdated` when the user
+  changes the score preference.
+- **`frontend/docs/schedule.tsx.md`**, **`frontend/docs/calendar.tsx.md`**,
+  **`frontend/docs/index.tsx.md`**, and **`frontend/docs/components/CardLarge.tsx.md`**
+  — document score-mode propagation and per-card reveal behavior.
+
+## Changed: Schedule auto-scroll follows the nearest matching game
+
+After changing the selected team, league, or opponent, Schedule now waits for the
+matching games to load and scrolls to the chronologically nearest upcoming game.
+If there is no upcoming game in the displayed results, it targets the most recent
+past game instead.
+
+### Changes
+
+- **`frontend/app/(tabs)/schedule.tsx`** — defers selection-triggered scrolling until
+  the new games are ready.
+- **`frontend/utils/scheduleScrollTarget.ts`** — selects the closest upcoming game,
+  falling back to the latest past game.
+- **`frontend/utils/scheduleScrollTarget.test.ts`** — covers upcoming, past fallback,
+  and invalid-date cases.
+- **`frontend/docs/schedule.tsx.md`** and **`frontend/docs/scheduleScrollTarget.ts.md`**
+  — document the selection and fallback behavior.
+
+## Added: Favorite-only score hiding on the index
+
+The index score selector now offers three modes: show every score, hide every score
+until its card's eye button is pressed, or show non-favorite scores while keeping
+favorite-team scores hidden until revealed. The favorite-only mode applies to
+in-progress games as well as past games. The same three choices are available in
+the favorites modal, and the preference is persisted locally and synchronized to
+Firestore. Existing binary score toggle consumers remain supported.
+
+### Changes
+
+- **`frontend/app/(tabs)/index.tsx`** — adds the three score visibility choices and
+  persists and forwards the selected mode through each game accordion.
+- **`frontend/components/ScoreToggle.tsx`** and **`frontend/components/FavModal.tsx`**
+  — expose the same three modes in the favorites modal while retaining binary-toggle compatibility.
+- **`frontend/components/Accordion.tsx`** and **`frontend/components/CardLarge.tsx`**
+  — support hiding a favorite game's score until explicitly revealed.
+- **`frontend/utils/types.tsx`** and **`frontend/utils/syncService.ts`** — define,
+  persist, and synchronize the score visibility preference with legacy boolean fallback.
+- **`frontend/utils/scoreVisibility.ts`** — applies the favorite-only concealment rule
+  only to games that actually involve a favorite team, with tests for live and past games.
+- **`frontend/docs/index.tsx.md`**, **`frontend/docs/components/Accordion.tsx.md`**,
+  **`frontend/docs/components/CardLarge.tsx.md`**, **`frontend/docs/components/FavModal.tsx.md`**,
+  **`frontend/docs/components/ScoreToggle.tsx.md`**, **`frontend/docs/syncService.ts.md`**,
+  **`frontend/docs/types.tsx.md`**, and **`frontend/docs/scoreVisibility.ts.md`** —
+  document the new behavior.
+
 ## Fixed: Instant search filtering in Selector and Olympic deduplication
 
 When searching in the `Selector` modal, filtering previously waited 700ms for a debounce timer before updating the list, causing the entire unfiltered list (showing unrelated teams) to remain visible while typing. The search now applies exact substring matches immediately on every keystroke, while the 350ms debounce is reserved exclusively for the heavier fuzzy search fallback when no exact matches exist. Additionally, `fetchTeams()` deduplicates merged regular and Olympic entries by `uniqueId` to prevent duplicate team cache entries.

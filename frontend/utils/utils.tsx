@@ -3,6 +3,10 @@ import { saveCache } from '@/utils/fetchData';
 import { auth } from './firebaseConfig';
 import { syncToFirestore } from './syncService';
 import { Team } from './types';
+import { exportAllFavoritesIcs, exportSingleGameIcs } from './icsExportService';
+
+export const exportGamesToICS = exportAllFavoritesIcs;
+export const generateICSFile = exportSingleGameIcs;
 
 export const randomNumber = (max: number) => {
   return Math.floor(Math.random() * (max - 0 + 1) + 0);
@@ -46,65 +50,6 @@ export const addFavoriteTeam = async (favoriteTeams: string[], teamId: string) =
 
   if (globalThis.window !== undefined) {
     globalThis.window.dispatchEvent(new Event('favoritesUpdated'));
-  }
-};
-
-interface ICSFileParams {
-  homeTeam: string;
-  awayTeam: string;
-  startTimeUTC: string;
-  arenaName: string;
-  placeName: string;
-}
-
-const formatICSDate = (date: Date): string => {
-  return date.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
-};
-
-export const generateICSFile = ({ homeTeam, awayTeam, startTimeUTC, arenaName, placeName }: ICSFileParams) => {
-  const startDate = new Date(startTimeUTC);
-
-  if (isNaN(startDate.getTime())) {
-    console.error('Invalid startTimeUTC provided:', startTimeUTC);
-
-    return;
-  }
-
-  const endDate = new Date(startDate.getTime() + 3 * 60 * 60 * 1000);
-  const now = new Date();
-
-  const eventUID = `${formatICSDate(startDate)}`;
-
-  const icsContent = [
-    'BEGIN:VCALENDAR',
-    'VERSION:2.0',
-    'BEGIN:VEVENT',
-    `UID:${eventUID}`,
-    `DTSTAMP:${formatICSDate(now)}`,
-    `DTSTART:${formatICSDate(startDate)}`,
-    `DTEND:${formatICSDate(endDate)}`,
-    `SUMMARY:${homeTeam} vs ${awayTeam}`,
-    `LOCATION:${arenaName}, ${placeName}`,
-    `DESCRIPTION:Game between ${homeTeam} and ${awayTeam} at ${arenaName}`,
-    'TRANSP:OPAQUE',
-    'END:VEVENT',
-    'END:VCALENDAR',
-  ].join('\r\n');
-
-  try {
-    const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    // Sanitize filename slightly
-    const filename = `${homeTeam}_vs_${awayTeam}.ics`.replace(/[^a-z0-9_.-]/gi, '_');
-    link.download = filename;
-    link.click();
-
-    setTimeout(() => URL.revokeObjectURL(url), 100);
-  } catch (e: unknown) {
-    console.error('Error generating or downloading ICS file:', e);
-    return;
   }
 };
 
@@ -250,6 +195,72 @@ export const translateFilterLabel = (context: 'league' | 'team' | 'date' | 'filt
   }
 };
 
+/**
+ * Returns a localized label for a league code, so league chips / buttons show
+ * a translated name instead of the raw code (e.g. `OLYMPICS-MEN` / `OLYMPICS-WOMEN`).
+ *
+ * Supports the same 11 languages as `translateWord()` / `translateFilterLabel()`
+ * (`en, fr, de, es, it, ja, ko, nl, pt, ru, zh`). Any other league falls back to
+ * the previous display format (`code` with dashes replaced by spaces, uppercased),
+ * and any unsupported device language falls back to English.
+ */
+export const translateLeague = (league: string): string => {
+  const language = (typeof navigator !== 'undefined' ? navigator.language : 'en').split('-')[0];
+
+  const translations: Record<string, Record<string, string>> = {
+    en: {
+      'OLYMPICS-MEN': 'OG M',
+      'OLYMPICS-WOMEN': 'OG W',
+    },
+    fr: {
+      'OLYMPICS-MEN': 'JO H',
+      'OLYMPICS-WOMEN': 'JO F',
+    },
+    de: {
+      'OLYMPICS-MEN': 'OS H',
+      'OLYMPICS-WOMEN': 'OS D',
+    },
+    es: {
+      'OLYMPICS-MEN': 'JJOO M',
+      'OLYMPICS-WOMEN': 'JJOO W',
+    },
+    it: {
+      'OLYMPICS-MEN': 'GO M',
+      'OLYMPICS-WOMEN': 'GO W',
+    },
+    ja: {
+      'OLYMPICS-MEN': '五輪 男',
+      'OLYMPICS-WOMEN': '五輪 女',
+    },
+    ko: {
+      'OLYMPICS-MEN': '올림픽 남',
+      'OLYMPICS-WOMEN': '올림픽 여',
+    },
+    nl: {
+      'OLYMPICS-MEN': 'OS M',
+      'OLYMPICS-WOMEN': 'OS V',
+    },
+    pt: {
+      'OLYMPICS-MEN': 'JO M',
+      'OLYMPICS-WOMEN': 'JO F',
+    },
+    ru: {
+      'OLYMPICS-MEN': 'ОИ М',
+      'OLYMPICS-WOMEN': 'ОИ Ж',
+    },
+    zh: {
+      'OLYMPICS-MEN': '奥运 男',
+      'OLYMPICS-WOMEN': '奥运 女',
+    },
+  };
+
+  const byLanguage = translations[language];
+  if (byLanguage && byLanguage[league]) return byLanguage[league];
+  if (translations.en[league]) return translations.en[league];
+
+  return league.replace('-', ' ').toUpperCase();
+};
+
 export const translateWord = (word: string) => {
   let translation: { [key: string]: string } = {};
   const language = navigator.language.split('-')[0];
@@ -263,6 +274,8 @@ export const translateWord = (word: string) => {
         calendars: 'Agenda',
         connection: 'Connexion',
         noResults: 'Pas de résultats',
+        noExactResults: 'Aucun résultat exact',
+        closestMatches: 'Résultats les plus proches',
         inProgress: 'En cours',
         scheduled: 'Programmé',
         canceled: 'Annulé',
@@ -339,6 +352,18 @@ export const translateWord = (word: string) => {
         or: 'ou',
         profile: 'Mon Profil',
         changePreferences: 'Changer mes préférences',
+        nativeCalendarSync: 'Synchronisation du calendrier natif',
+        syncBookmarkedMatches: 'Synchroniser les matchs enregistrés',
+        enableCalendarSync: 'Activer la synchronisation du calendrier',
+        disableCalendarSync: 'Désactiver la synchronisation du calendrier',
+        nativeCalendarUnavailable: 'Disponible uniquement sur iOS et Android.',
+        calendarPermissionDenied: "L'accès au calendrier a été refusé ou restreint.",
+        calendarSyncError: 'La synchronisation du calendrier a échoué. Vérifiez les autorisations.',
+        addToCalendar: 'Ajouter à mon agenda',
+        downloadAllICS: 'Exporter tous les matchs enregistrés (.ics)',
+        icsDuplicateWarning:
+          'Certains agendas peuvent créer des doublons si vous réimportez le même fichier .ics. La synchronisation native est préférable pour les mises à jour.',
+        icsExportError: "Impossible de créer ou partager le fichier .ics.",
         selectYourDates: 'Filtrer par période',
         filterInterval: 'Filtrer par intervalle',
         validate: 'Valider',
@@ -358,6 +383,8 @@ export const translateWord = (word: string) => {
         calendars: 'Agenda',
         connection: 'Verbindung',
         noResults: 'Keine Ergebnisse',
+        noExactResults: 'Keine exakten Treffer',
+        closestMatches: 'Ähnlichste Treffer',
         inProgress: 'In Bearbeitung',
         scheduled: 'Geplant',
         canceled: 'Abgesagt',
@@ -434,6 +461,18 @@ export const translateWord = (word: string) => {
         or: 'oder',
         profile: 'Mein Profil',
         changePreferences: 'Präferenzen ändern',
+        nativeCalendarSync: 'Native Kalendersynchronisierung',
+        syncBookmarkedMatches: 'Vorgemerkte Spiele synchronisieren',
+        enableCalendarSync: 'Kalendersynchronisierung aktivieren',
+        disableCalendarSync: 'Kalendersynchronisierung deaktivieren',
+        nativeCalendarUnavailable: 'Nur auf iOS und Android verfügbar.',
+        calendarPermissionDenied: 'Der Kalenderzugriff wurde verweigert oder eingeschränkt.',
+        calendarSyncError: 'Kalendersynchronisierung fehlgeschlagen. Berechtigungen prüfen.',
+        addToCalendar: 'Zu meinem Kalender hinzufügen',
+        downloadAllICS: 'Alle vorgemerkten Spiele exportieren (.ics)',
+        icsDuplicateWarning:
+          'Beim erneuten Import derselben .ics-Datei können manche Kalender doppelte Einträge erstellen. Für Aktualisierungen ist die native Synchronisierung zuverlässiger.',
+        icsExportError: 'Die .ics-Datei konnte nicht erstellt oder geteilt werden.',
         selectYourDates: 'Nach Zeitraum filtern',
         filterInterval: 'Nach Zeitintervall filtern',
         validate: 'Bestätigen',
@@ -453,6 +492,8 @@ export const translateWord = (word: string) => {
         calendars: 'Agenda',
         connection: 'Conexión',
         noResults: 'Sin resultados',
+        noExactResults: 'No hay coincidencias exactas',
+        closestMatches: 'Resultados más cercanos',
         inProgress: 'En progreso',
         scheduled: 'Programado',
         canceled: 'Cancelado',
@@ -529,6 +570,18 @@ export const translateWord = (word: string) => {
         or: 'o',
         profile: 'Mi Perfil',
         changePreferences: 'Cambiar mis preferencias',
+        nativeCalendarSync: 'Sincronización del calendario nativo',
+        syncBookmarkedMatches: 'Sincronizar partidos guardados',
+        enableCalendarSync: 'Activar sincronización del calendario',
+        disableCalendarSync: 'Desactivar sincronización del calendario',
+        nativeCalendarUnavailable: 'Solo disponible en iOS y Android.',
+        calendarPermissionDenied: 'Se denegó o restringió el acceso al calendario.',
+        calendarSyncError: 'Error al sincronizar el calendario. Revisa los permisos.',
+        addToCalendar: 'Añadir a mi agenda',
+        downloadAllICS: 'Exportar todos los partidos guardados (.ics)',
+        icsDuplicateWarning:
+          'Algunos calendarios pueden duplicar los partidos si importas varias veces el mismo archivo .ics. La sincronización nativa es más fiable para las actualizaciones.',
+        icsExportError: 'No se pudo crear o compartir el archivo .ics.',
         selectYourDates: 'Filtrar por período',
         filterInterval: 'Filtrar por intervalo',
         validate: 'Validar',
@@ -549,6 +602,8 @@ export const translateWord = (word: string) => {
         calendars: 'Agenda',
         connection: 'Connessione',
         noResults: 'Nessun risultato',
+        noExactResults: 'Nessun risultato esatto',
+        closestMatches: 'Risultati più simili',
         inProgress: 'In corso',
         scheduled: 'Programmato',
         canceled: 'Annullato',
@@ -623,6 +678,18 @@ export const translateWord = (word: string) => {
         or: 'o',
         profile: 'Il mio Profilo',
         changePreferences: 'Cambia le mie preferenze',
+        nativeCalendarSync: 'Sincronizzazione del calendario nativo',
+        syncBookmarkedMatches: 'Sincronizza le partite salvate',
+        enableCalendarSync: 'Attiva la sincronizzazione del calendario',
+        disableCalendarSync: 'Disattiva la sincronizzazione del calendario',
+        nativeCalendarUnavailable: 'Disponibile solo su iOS e Android.',
+        calendarPermissionDenied: "L'accesso al calendario è stato negato o limitato.",
+        calendarSyncError: 'Sincronizzazione del calendario non riuscita. Verifica i permessi.',
+        addToCalendar: 'Aggiungi al mio calendario',
+        downloadAllICS: 'Esporta tutte le partite salvate (.ics)',
+        icsDuplicateWarning:
+          'Alcuni calendari possono duplicare le partite se importi più volte lo stesso file .ics. La sincronizzazione nativa è più affidabile per gli aggiornamenti.',
+        icsExportError: 'Impossibile creare o condividere il file .ics.',
         selectYourDates: 'Filtrar por período',
         filterInterval: 'Filtrar por intervalo',
         validate: 'Validar',
@@ -642,6 +709,8 @@ export const translateWord = (word: string) => {
         calendars: 'アジェンダ',
         connection: '接続',
         noResults: '結果なし',
+        noExactResults: '完全一致する結果はありません',
+        closestMatches: '最も近い候補',
         inProgress: '進行中',
         scheduled: '予定',
         canceled: '中止',
@@ -717,6 +786,18 @@ export const translateWord = (word: string) => {
         or: 'または',
         profile: 'マイプロフィール',
         changePreferences: '設定を変更する',
+        nativeCalendarSync: 'ネイティブカレンダー同期',
+        syncBookmarkedMatches: 'ブックマークした試合を同期',
+        enableCalendarSync: 'カレンダー同期を有効にする',
+        disableCalendarSync: 'カレンダー同期を無効にする',
+        nativeCalendarUnavailable: 'iOS と Android でのみ利用できます。',
+        calendarPermissionDenied: 'カレンダーへのアクセスが拒否または制限されています。',
+        calendarSyncError: 'カレンダーを同期できませんでした。権限を確認してください。',
+        addToCalendar: 'カレンダーに追加',
+        downloadAllICS: 'ブックマークした試合をすべて書き出す (.ics)',
+        icsDuplicateWarning:
+          '同じ .ics ファイルを再度読み込むと、カレンダーによっては試合が重複することがあります。更新にはネイティブ同期がより確実です。',
+        icsExportError: '.ics ファイルを作成または共有できませんでした。',
         selectYourDates: '期間でフィルター',
         filterInterval: '期間インターバルでフィルター',
         validate: '決定',
@@ -736,6 +817,8 @@ export const translateWord = (word: string) => {
         calendars: '아젠다',
         connection: '연결',
         noResults: '결과 없음',
+        noExactResults: '정확히 일치하는 결과가 없습니다',
+        closestMatches: '가장 유사한 결과',
         inProgress: '진행 중',
         scheduled: '예정',
         canceled: '취소됨',
@@ -810,6 +893,18 @@ export const translateWord = (word: string) => {
         or: '또는',
         profile: '내 프로필',
         changePreferences: '기본 설정 변경',
+        nativeCalendarSync: '기기 캘린더 동기화',
+        syncBookmarkedMatches: '북마크한 경기 동기화',
+        enableCalendarSync: '캘린더 동기화 사용',
+        disableCalendarSync: '캘린더 동기화 사용 중지',
+        nativeCalendarUnavailable: 'iOS 및 Android에서만 사용할 수 있습니다.',
+        calendarPermissionDenied: '캘린더 접근이 거부되었거나 제한되었습니다.',
+        calendarSyncError: '캘린더 동기화에 실패했습니다. 권한을 확인하세요.',
+        addToCalendar: '내 캘린더에 추가',
+        downloadAllICS: '북마크한 경기 모두 내보내기 (.ics)',
+        icsDuplicateWarning:
+          '같은 .ics 파일을 다시 가져오면 일부 캘린더에서 경기가 중복될 수 있습니다. 업데이트에는 기본 캘린더 동기화가 더 안정적입니다.',
+        icsExportError: '.ics 파일을 만들거나 공유할 수 없습니다.',
         selectYourDates: '기간별 필터링',
         filterInterval: '기간 인터벌 필터링',
         validate: '확인',
@@ -829,6 +924,8 @@ export const translateWord = (word: string) => {
         calendars: 'Agenda',
         connection: 'Verbinding',
         noResults: 'Geen resultaten',
+        noExactResults: 'Geen exacte resultaten',
+        closestMatches: 'Meest overeenkomende resultaten',
         inProgress: 'In afwachting',
         scheduled: 'Gepland',
         canceled: 'Geannuleerd',
@@ -904,6 +1001,18 @@ export const translateWord = (word: string) => {
         or: 'of',
         profile: 'Mijn Profiel',
         changePreferences: 'Voorkeuren wijzigen',
+        nativeCalendarSync: 'Native agendasynchronisatie',
+        syncBookmarkedMatches: 'Opgeslagen wedstrijden synchroniseren',
+        enableCalendarSync: 'Agendasynchronisatie inschakelen',
+        disableCalendarSync: 'Agendasynchronisatie uitschakelen',
+        nativeCalendarUnavailable: 'Alleen beschikbaar op iOS en Android.',
+        calendarPermissionDenied: 'Agendatoegang is geweigerd of beperkt.',
+        calendarSyncError: 'Agendasynchronisatie mislukt. Controleer de machtigingen.',
+        addToCalendar: 'Toevoegen aan mijn agenda',
+        downloadAllICS: 'Alle opgeslagen wedstrijden exporteren (.ics)',
+        icsDuplicateWarning:
+          'Sommige agenda’s kunnen wedstrijden dupliceren als je hetzelfde .ics-bestand opnieuw importeert. Native synchronisatie is betrouwbaarder voor updates.',
+        icsExportError: 'Het .ics-bestand kan niet worden gemaakt of gedeeld.',
         selectYourDates: 'Filteren op periode',
         filterInterval: 'Filteren op tijdsinterval',
         validate: 'Bevestigen',
@@ -923,6 +1032,8 @@ export const translateWord = (word: string) => {
         calendars: 'Agenda',
         connection: 'Conexão',
         noResults: 'Sem resultados',
+        noExactResults: 'Nenhum resultado exato',
+        closestMatches: 'Resultados mais próximos',
         inProgress: 'Em andamento',
         scheduled: 'Agendado',
         canceled: 'Cancelado',
@@ -998,6 +1109,18 @@ export const translateWord = (word: string) => {
         or: 'ou',
         profile: 'Meu Perfil',
         changePreferences: 'Alterar preferências',
+        nativeCalendarSync: 'Sincronização do calendário nativo',
+        syncBookmarkedMatches: 'Sincronizar partidas salvas',
+        enableCalendarSync: 'Ativar sincronização do calendário',
+        disableCalendarSync: 'Desativar sincronização do calendário',
+        nativeCalendarUnavailable: 'Disponível apenas no iOS e Android.',
+        calendarPermissionDenied: 'O acesso ao calendário foi negado ou restringido.',
+        calendarSyncError: 'Falha ao sincronizar o calendário. Verifique as permissões.',
+        addToCalendar: 'Adicionar à minha agenda',
+        downloadAllICS: 'Exportar todas as partidas salvas (.ics)',
+        icsDuplicateWarning:
+          'Alguns calendários podem duplicar partidas se você importar o mesmo arquivo .ics novamente. A sincronização nativa é mais confiável para atualizações.',
+        icsExportError: 'Não foi possível criar ou compartilhar o arquivo .ics.',
         selectYourDates: 'Filtrar por período',
         filterInterval: 'Filtrar por intervalo',
         validate: 'Conferma',
@@ -1017,6 +1140,8 @@ export const translateWord = (word: string) => {
         calendars: 'Агенда',
         connection: 'Подключение',
         noResults: 'Нет результатов',
+        noExactResults: 'Нет точных совпадений',
+        closestMatches: 'Ближайшие совпадения',
         inProgress: 'В процессе',
         scheduled: 'Запланировано',
         canceled: 'Отменено',
@@ -1092,6 +1217,18 @@ export const translateWord = (word: string) => {
         or: 'или',
         profile: 'Мой профиль',
         changePreferences: 'Изменить настройки',
+        nativeCalendarSync: 'Синхронизация с календарём устройства',
+        syncBookmarkedMatches: 'Синхронизировать сохранённые матчи',
+        enableCalendarSync: 'Включить синхронизацию календаря',
+        disableCalendarSync: 'Отключить синхронизацию календаря',
+        nativeCalendarUnavailable: 'Доступно только на iOS и Android.',
+        calendarPermissionDenied: 'Доступ к календарю запрещён или ограничен.',
+        calendarSyncError: 'Не удалось синхронизировать календарь. Проверьте разрешения.',
+        addToCalendar: 'Добавить в мой календарь',
+        downloadAllICS: 'Экспортировать все сохранённые матчи (.ics)',
+        icsDuplicateWarning:
+          'Некоторые календари могут дублировать матчи при повторном импорте одного файла .ics. Для обновлений надёжнее использовать синхронизацию устройства.',
+        icsExportError: 'Не удалось создать или отправить файл .ics.',
         selectYourDates: 'Filtrar por período',
         filterInterval: 'Фильтровать по интервалу',
         validate: 'Применить',
@@ -1111,6 +1248,8 @@ export const translateWord = (word: string) => {
         calendars: '议程',
         connection: '连接',
         noResults: '没有结果',
+        noExactResults: '没有完全匹配的结果',
+        closestMatches: '最相近的结果',
         inProgress: '进行中',
         scheduled: '已安排',
         canceled: '已取消',
@@ -1185,6 +1324,18 @@ export const translateWord = (word: string) => {
         or: '或',
         profile: '我的资料',
         changePreferences: '更改偏好',
+        nativeCalendarSync: '同步设备日历',
+        syncBookmarkedMatches: '同步已收藏的比赛',
+        enableCalendarSync: '开启日历同步',
+        disableCalendarSync: '关闭日历同步',
+        nativeCalendarUnavailable: '仅适用于 iOS 和 Android。',
+        calendarPermissionDenied: '日历访问权限被拒绝或受限。',
+        calendarSyncError: '日历同步失败，请检查权限。',
+        addToCalendar: '添加到我的日历',
+        downloadAllICS: '导出所有已收藏的比赛 (.ics)',
+        icsDuplicateWarning:
+          '重复导入同一个 .ics 文件时，某些日历可能会创建重复赛事。需要更新时，设备日历同步更可靠。',
+        icsExportError: '无法创建或分享 .ics 文件。',
         selectYourDates: '按时间段筛选',
         filterInterval: '按区间筛选',
         validate: '确认',
@@ -1204,6 +1355,8 @@ export const translateWord = (word: string) => {
         calendars: 'Agenda',
         connection: 'Connection',
         noResults: 'No results',
+        noExactResults: 'No exact matches for',
+        closestMatches: 'Closest matches',
         inProgress: 'In progress',
         scheduled: 'Scheduled',
         canceled: 'Canceled',
@@ -1278,6 +1431,18 @@ export const translateWord = (word: string) => {
         or: 'or',
         profile: 'My Profile',
         changePreferences: 'Change my preferences',
+        nativeCalendarSync: 'Native calendar sync',
+        syncBookmarkedMatches: 'Sync bookmarked matches',
+        enableCalendarSync: 'Enable calendar sync',
+        disableCalendarSync: 'Disable calendar sync',
+        nativeCalendarUnavailable: 'Available only on iOS and Android.',
+        calendarPermissionDenied: 'Calendar access was denied or restricted.',
+        calendarSyncError: 'Calendar sync failed. Check permissions and try again.',
+        addToCalendar: 'Add to my calendar',
+        downloadAllICS: 'Export all bookmarked matches (.ics)',
+        icsDuplicateWarning:
+          'Some calendar apps may duplicate matches when you import the same .ics file again. Native sync is more reliable for updates.',
+        icsExportError: 'Could not create or share the .ics file.',
         selectYourDates: 'Filter by period',
         filterInterval: 'Filter by interval',
         validate: 'Validate',

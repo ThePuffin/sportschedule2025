@@ -80,6 +80,7 @@ describe('readLocalData', () => {
   it('reads all user-preference data from localStorage/cache', () => {
     mockMemoryStore.set('favoriteTeams', JSON.stringify(['NFL-SF']));
     mockMemoryStore.set('leaguesSelected', JSON.stringify(['NFL']));
+    mockMemoryStore.set('scoreVisibility', JSON.stringify('hide-favorites'));
     mockMemoryStore.set('showScores', JSON.stringify(true));
     mockMemoryStore.set('showPreviousScores', JSON.stringify(false));
     mockMemoryStore.set('gameSelected', JSON.stringify([{ uniqueId: 'g1' }]));
@@ -94,6 +95,7 @@ describe('readLocalData', () => {
 
     expect(data.favoriteTeams).toEqual(['NFL-SF']);
     expect(data.leaguesSelected).toEqual(['NFL']);
+    expect(data.scoreVisibility).toBe('hide-favorites');
     expect(data.showScores).toBe(true);
     expect(data.showPreviousScores).toBe(false);
     expect(data.gameSelected).toEqual([{ uniqueId: 'g1' }]);
@@ -109,6 +111,7 @@ describe('readLocalData', () => {
     const data = readLocalData();
     expect(data.favoriteTeams).toEqual([]);
     expect(data.leaguesSelected).toEqual([]);
+    expect(data.scoreVisibility).toBe('hide');
     expect(data.showScores).toBe(false);
     expect(data.showPreviousScores).toBe(false);
     expect(data.gameSelected).toEqual([]);
@@ -141,6 +144,7 @@ describe('applyFirestoreDataToLocal', () => {
 
     expect(JSON.parse(mockMemoryStore.get('favoriteTeams')!)).toEqual(['NFL-SF']);
     expect(JSON.parse(mockMemoryStore.get('leaguesSelected')!)).toEqual(['NFL']);
+    expect(JSON.parse(mockMemoryStore.get('scoreVisibility')!)).toBe('show');
     expect(JSON.parse(mockMemoryStore.get('showScores')!)).toBe(true);
     expect(JSON.parse(mockMemoryStore.get('showPreviousScores')!)).toBe(true);
     expect(JSON.parse(mockMemoryStore.get('gameSelected')!)).toEqual([{ uniqueId: 'g1' }]);
@@ -155,9 +159,17 @@ describe('applyFirestoreDataToLocal', () => {
     applyFirestoreDataToLocal({});
     expect(JSON.parse(mockMemoryStore.get('favoriteTeams')!)).toEqual([]);
     expect(JSON.parse(mockMemoryStore.get('leaguesSelected')!)).toEqual([]);
+    expect(JSON.parse(mockMemoryStore.get('scoreVisibility')!)).toBe('hide');
     expect(JSON.parse(mockMemoryStore.get('showScores')!)).toBe(false);
     expect(JSON.parse(mockMemoryStore.get('showPreviousScores')!)).toBe(false);
     expect(JSON.parse(mockMemoryStore.get('gameSelected')!)).toEqual([]);
+  });
+
+  it('keeps the favorite-only visibility mode from Firestore', () => {
+    applyFirestoreDataToLocal({ scoreVisibility: 'hide-favorites' });
+
+    expect(JSON.parse(mockMemoryStore.get('scoreVisibility')!)).toBe('hide-favorites');
+    expect(JSON.parse(mockMemoryStore.get('showScores')!)).toBe(true);
   });
 });
 
@@ -165,6 +177,7 @@ describe('hasFirestoreData', () => {
   it('returns true when meaningful data exists', () => {
     expect(hasFirestoreData({ favoriteTeams: ['NFL-SF'] })).toBe(true);
     expect(hasFirestoreData({ leaguesSelected: ['NFL'] })).toBe(true);
+    expect(hasFirestoreData({ scoreVisibility: 'hide-favorites' })).toBe(true);
     expect(hasFirestoreData({ showScores: true })).toBe(true);
     expect(hasFirestoreData({ showPreviousScores: false })).toBe(true);
     expect(hasFirestoreData({ gameSelected: [{ uniqueId: 'g1' }] })).toBe(true);

@@ -160,6 +160,99 @@ export const RECENT_FORM_LENGTH = 5;
 const OVERTIME_LEAGUES = ["NHL", "PWHL", "NCAAMH", "NCAAWH"];
 
 /**
+ * Unambiguous regulation period counts per league, used as a fallback when a
+ * stored game lacks `gameEndType` (documents synced before that field existed).
+ * Mixed-sport leagues (Olympics) and soccer (variable stoppage/extra-time
+ * numbering) are omitted so they rely on `gameEndType` / status text instead.
+ */
+const REGULATION_PERIODS_BY_LEAGUE: Record<string, number> = {
+  NHL: 3,
+  PWHL: 3,
+  NCAAMH: 3,
+  NCAAWH: 3,
+  NBA: 4,
+  WNBA: 4,
+  WNCAAB: 4,
+  NFL: 4,
+  NCAAF: 4,
+  NCAAB: 2,
+  MLB: 9,
+  NCCABB: 9,
+};
+
+const BASEBALL_LEAGUES = new Set(["MLB", "NCCABB"]);
+
+/**
+ * Returns the normalized extra-time ending label (e.g. `"OT"`, `"2OT"`, `"SO"`,
+ * `"AET"`, `"PEN"`, `"11 INN"`) for a finished game in any sport, or `null` when
+ * the game ended in regulation or no ending type can be determined reliably.
+ *
+ * Resolution order:
+ * 1. Explicit `game.gameEndType` persisted by the backend (distinguishes OT/SO,
+ *    AET/PEN, multi-OT, extra innings, etc.).
+ * 2. Finished suffix embedded in `game.gameStatus` (e.g. `"Final/OT"`,
+ *    `"Final/SO"`, `"FT-Pen"`, `"Final/11"`).
+ * 3. `game.gamePeriod` compared with the league's regulation period count
+ *    (legacy documents stored before `gameEndType` existed).
+ */
+export const getGameEndType = (game: GameFormatted): string | null => {
+  const explicit = game.gameEndType?.trim();
+  if (explicit) return explicit.toUpperCase();
+
+  const normalizedLeague = (game.league ?? "").toUpperCase();
+  const rawStatus = (game.gameStatus ?? "").trim().toUpperCase();
+  if (rawStatus) {
+    const candidate = rawStatus.startsWith("STATUS_")
+      ? rawStatus.slice("STATUS_".length)
+      : rawStatus;
+    const isFinishedLike =
+      /^(FINISHED|FINAL|FULL[\s_-]?TIME|FT|ENDED)($|[\s/_(\-])/.test(candidate);
+    if (isFinishedLike) {
+      if (/(^|[\s/_(\-])(PEN|PENALTIES|PK|PSO)([\s/_).\-]|$)/.test(candidate)) {
+        return "PEN";
+      }
+      if (/(^|[\s/_(\-])(AET|EXTRA[\s_-]?TIME)([\s/_).\-]|$)/.test(candidate)) {
+        return "AET";
+      }
+      if (/(^|[\s/_(\-])(SO|SHOOTOUT)([\s/_).\-]|$)/.test(candidate)) {
+        return "SO";
+      }
+      const multiOtMatch = candidate.match(
+        /(^|[\s/_(\-])([2-9]\d*)[\s_-]?OT([\s/_).\-]|$)/,
+      );
+      if (multiOtMatch) return `${multiOtMatch[2]}OT`;
+      if (/(^|[\s/_(\-])(OT|OVERTIME)([\s/_).\-]|$)/.test(candidate)) {
+        return "OT";
+      }
+      const inningMatch = candidate.match(/\bFINAL\s*[/\-]\s*(\d+)\b/);
+      if (
+        inningMatch &&
+        (!normalizedLeague || BASEBALL_LEAGUES.has(normalizedLeague))
+      ) {
+        const innings = Number(inningMatch[1]);
+        if (Number.isFinite(innings) && innings > 9) return `${innings} INN`;
+      }
+    }
+  }
+
+  const period =
+    typeof game.gamePeriod === "number" ? game.gamePeriod : NaN;
+  const regulationPeriods = REGULATION_PERIODS_BY_LEAGUE[normalizedLeague];
+  if (!Number.isFinite(period) || !regulationPeriods || period <= regulationPeriods) {
+    return null;
+  }
+
+  if (BASEBALL_LEAGUES.has(normalizedLeague)) return `${period} INN`;
+  if (OVERTIME_LEAGUES.includes(normalizedLeague)) {
+    // Period 5 in hockey is ambiguous without an explicit status: SO in regular
+    // season vs 2OT in playoffs.
+    return "OT";
+  }
+  const extraPeriods = period - regulationPeriods;
+  return extraPeriods === 1 ? "OT" : `${extraPeriods}OT`;
+};
+
+/**
  * Whether a hockey game was decided in overtime or a shootout, in which case a
  * loss is an **overtime loss** (`otLosses` in the team's record, the third number
  * of the `"W-L-OTL"` string shown next to the team).
